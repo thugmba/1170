@@ -24,6 +24,7 @@ HEAD = "E7E6E6"
 BLUE = "1F4E79"
 GREY_TXT = "404040"
 ANS = "C00000"
+INSTR = "1A1A1A"  # instruction text
 PAGE_W = 9026  # text width in dxa (A4 minus 2.54 cm margins)
 
 ANSWERS = False
@@ -103,8 +104,8 @@ def P(t, **kw):
 
 
 def DO(t):
-    """Blue instruction line."""
-    return para(_run("➜ ", b=True, color=BLUE) + runs(t, i=True, color=BLUE), keep=True)
+    """Instruction line: dark, upright text after a blue arrow (easy to read on print and screen)."""
+    return para(_run("➜ ", b=True, color=BLUE) + runs(t, color=INSTR), keep=True)
 
 
 def BUL(t, color=None, i=False):
@@ -222,6 +223,21 @@ def CHECK(t):
 
 
 # ---------- assemble ----------
+def _page_number(tmp):
+    """Default footer -> centred page number only."""
+    rels = open(os.path.join(tmp, "word", "_rels", "document.xml.rels"), encoding="utf-8").read()
+    d = open(os.path.join(tmp, "word", "document.xml"), encoding="utf-8").read()
+    rid = re.search(r'<w:footerReference w:type="default" r:id="(rId\d+)"', d).group(1)
+    target = re.search(rf'Id="{rid}"[^>]*Target="([^"]+)"', rels) or re.search(rf'Target="([^"]+)"[^>]*Id="{rid}"', rels)
+    fp = os.path.join(tmp, "word", target.group(1))
+    f = open(fp, encoding="utf-8").read()
+    rpr = '<w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>'
+    fld = lambda x: f'<w:fldSimple w:instr=" {x} "><w:r>{rpr}<w:t>1</w:t></w:r></w:fldSimple>'
+    p = f'<w:p><w:pPr><w:jc w:val="center"/></w:pPr>{fld("PAGE")}</w:p>'
+    f = re.sub(r"<w:p\b.*</w:p>", p, f, flags=re.S)
+    open(fp, "w", encoding="utf-8").write(f)
+
+
 def build(blocks_fn, out_path, answers=False):
     global ANSWERS
     ANSWERS = answers
@@ -233,8 +249,10 @@ def build(blocks_fn, out_path, answers=False):
     d = open(docp, encoding="utf-8").read()
     start = d.index("<w:body>") + len("<w:body>")
     sect = re.findall(r"<w:sectPr\b.*?</w:sectPr>", d, re.S)[-1]
+    sect = sect.replace("<w:titlePg/>", "")  # worksheets: same header and page number on every page
     d = d[:start] + body + sect + "</w:body></w:document>"
     open(docp, "w", encoding="utf-8").write(d)
+    _page_number(tmp)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     if os.path.exists(out_path):
         os.remove(out_path)

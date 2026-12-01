@@ -2,8 +2,12 @@
 
 Usage: python3 scripts/build_session_3_4_deck.py
 Reuses the Session 2.1 deck style and the Session 2.2 slide helpers.
+Order follows 1170.md: problem -> Discussions 1-2 -> concept -> big companies -> rules (Your call)
+-> good and bad points -> Discussion 3 -> tools -> exercises. Answer keys go to the end.
 """
 from pathlib import Path
+import json
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -17,445 +21,513 @@ slides = []
 
 
 def slide(eyebrow, title, body, footer):
-    slides.append((eyebrow, title, body, footer))
+    # no section numbers in the eyebrow: only worksheet PART numbers are shown to students
+    slides.append((re.sub(r"^\d+\. ", "", eyebrow), title, body, footer))
 
 
+def logo(name, h=1.1):
+    return (f'<img src="../assets/images/logo_{name}.png" alt="{name} logo" '
+            f'style="height:{h}in;width:{h}in;object-fit:contain;flex:none;">')
 
 
 def task(text):
-    return f'<p style="font-size:29px;line-height:1.3;margin:0 0 .18in;color:#172033;"><b>Your task:</b> {text}</p>'
+    return f'<p style="font-size:30px;line-height:1.3;margin:0 0 .18in;color:#172033;"><b>Your task:</b> {text}</p>'
 
 
-WS_TD = 'style="font-size:30px;padding:.09in .1in;"'
+def table(header, rows, widths, fs=26):
+    cols = "".join(f'<col style="width:{w}%">' for w in widths)
+    head = "<tr>" + "".join(f"<th>{h}</th>" for h in header) + "</tr>"
+    body = "".join("<tr>" + "".join(f'<td style="font-size:{fs}px;padding:.07in .1in;">{c}</td>' for c in r) + "</tr>"
+                   for r in rows)
+    return f'<table style="table-layout:fixed;"><colgroup>{cols}</colgroup>{head}{body}</table>'
 
 
-def worksheet(rows, td=WS_TD):
-    head = "<tr><th>#</th><th>WHAT TO CALCULATE</th><th>HOW</th><th>YOUR ANSWER</th></tr>"
-    body = "".join("<tr>" + "".join(f"<td {td}>{c}</td>" for c in (str(i),) + r + ("",)) + "</tr>"
-                   for i, r in enumerate(rows, 1))
-    return ('<table style="table-layout:fixed;"><colgroup><col style="width:5%"><col style="width:40%">'
-            '<col style="width:35%"><col style="width:20%"></colgroup>' + head + body + "</table>")
+def discussion(no, part, title, why, mine, header, example, widths, where="<b>My ideas</b>"):
+    slide(f"DISCUSSION {no} / PAIRS / 10 MIN / WORKSHEET PART {part}", title,
+          two(flexcard("Why we discuss this", f"<p>{why}</p>", "card", "PURPOSE"),
+              flexcard("Steps", ul([f"<b>Alone, 3 min:</b> write {mine} in {where}.",
+                                    "<b>Pair, 5 min:</b> share. Add your partner's different ideas in <b>From my partner</b>.",
+                                    "<b>Class, 2 min:</b> some students present."]),
+                       "card", "HOW"))
+          + '<div class="small-label" style="margin-top:.22in;">WHAT YOU WRITE (EXAMPLE ROW)</div>'
+          + table(header, [example], widths, fs=24 if len(header) > 3 else 27),
+          f"SESSION {SESSION} / DISCUSSION {no}")
 
 
-def practice(title, facts, questions, footer):
-    slide(f"{footer} / PRACTICE", title,
-          two(flexcard("The facts", ul(facts), "card", "BLOCKWORLD MAP MARKET"),
-              flexcard("Your questions", ul(questions), "card", "SHOW YOUR CALCULATION")),
-          f"SESSION {SESSION} / {footer} PRACTICE")
+NEWS = {
+    "Rule 4": ("news_amazon_cnbc_2022.png", "Amazon and the EU, December 2022",
+               "CNBC, 20 December 2022: Amazon reaches a settlement with the European Union."),
+    "BAD POINT 1": ("news_facebook_guardian_2018.png", "Facebook and Cambridge Analytica, March 2018",
+                    "The Guardian, 17 March 2018: the news that started the case."),
+    "BAD POINT 3": ("news_unity_verge_2023.png", "Unity's new fee, September 2023",
+                    "The Verge, 13 September 2023: developers react to Unity's new fee."),
+}
 
 
-# Cover and situation
-slide("MODULE 3 / COMPETITIVE STRATEGY &amp; INNOVATION FRAMEWORKS", f"Session {SESSION}: {TITLE}",
-      '<img class="hero" src="../assets/session_3_4_foodsquare_ecosystem_hanji.png" '
-      'alt="Adam, owner of the Food Square food court, asks whether to let outside cooks open stalls.">',
+def news(key, footer):
+    img, title, cap = NEWS[key]
+    slide("IN THE NEWS", title,
+          f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;">'
+          f'<img src="../assets/images/{img}" alt="{title}: news screenshot" '
+          'style="max-width:100%;max-height:5.6in;object-fit:contain;border:1.2px solid #aeb7c1;background:#fff;">'
+          f'<p class="ref" style="margin-top:.16in;font-size:24px;">{cap}</p></div>',
+          footer)
+
+
+# ---------- Cover and how we work ----------
+slide(f"MODULE 3 / COMPETITIVE STRATEGY &amp; INNOVATION FRAMEWORKS / SESSION {SESSION}", "",
+      f'<div style="margin-top:1.1in;"><p style="margin:0;font:700 96px/1.05 \'Times New Roman\';color:#172033;">{TITLE}</p>'
+      '<p style="margin:.35in 0 0;font:400 46px/1.3 \'Times New Roman\';color:#354052;">'
+      "Can one university teach every course its students want?</p></div>",
       "COURSE 1170 / DIGITAL TRANSFORMATION &amp; PLATFORM STRATEGY")
 
-slide("THE SITUATION", "Food Square: more requests than one kitchen can cook",
-      two(flexcard("Until now", ul([
-          "Adam owns <b>Food Square</b>, a food court near campus with 200 seats.",
-          "His <b>own kitchen</b> cooks all the food: one menu of 12 dishes.",
-          "Students ask for ramen, tacos, bubble tea, desserts...",
-          "Each new dish needs a new cook and equipment."]), "card", "THE PROBLEM"),
-          flexcard("The numbers", '<table style="font-size:26px;">'
-                   "<tr><td>Regular customers</td><td><b>400</b></td></tr>"
-                   "<tr><td>Profit per regular, per year</td><td><b>$600</b></td></tr>"
-                   "<tr><td>Kinds of food students want</td><td><b>30</b></td></tr>"
-                   "<tr><td>New dishes a year</td><td><b>3</b></td></tr>"
-                   "<tr><td>Regulars who left last year</td><td><b>60</b></td></tr>"
-                   "<tr><td>Cooks asking for a stall</td><td><b>12</b></td></tr></table>", "card", "FOOD SQUARE"))
-      + '<div class="takeaway">Adam\'s question: keep cooking everything himself, or let outside cooks open stalls?</div>',
-      f"SESSION {SESSION} / FICTIONAL CLASS DATA")
+slide("HOW WE WORK TODAY", "Discuss in pairs, write on your worksheet",
+      ul(["<b>Download:</b> get the worksheet from the course page (Session 3.4, <b>Download Worksheet</b>) and open it in Word.",
+          "<b>Discussions:</b> talk with the classmate next to you (pairs).",
+          "<b>Worksheet:</b> in each discussion, first write your own ideas, then add your partner's different ideas. "
+          "Write the results of every discussion and exercise on it.",
+          "<b>Presenting:</b> the teacher asks some students to present from their own worksheet, so finish every part."]).replace("<ul>", '<ul style="font-size:36px;line-height:1.5;">'),
+      f"SESSION {SESSION} / CLASS RULES")
 
-slide("THE STRATEGY IN ONE PARAGRAPH", f"What is the {TITLE[4:]}?",
-      '<p class="para">A company opens its product so that outside companies, called <b>partners</b>, can build on it. '
-      "The company becomes a <b>platform</b>: it <b>keeps the core</b> and <b>sets the rules</b>, and many partners add features, apps, "
-      "or ideas it could never build alone. Customers get more choice, partners get customers, and the platform becomes harder to leave.</p>"
-      '<div class="takeaway">Use it when customers want more than your team can build, outside companies can build it, '
+# ---------- 1. Problem, Discussions 1 and 2 ----------
+def side(who, qs):
+    return (f'<div class="card" style="padding:.14in .2in;"><h3 style="font-size:30px;margin:0 0 .06in;">{who}</h3>'
+            f'<p style="font-size:25px;line-height:1.3;">{qs}</p></div>')
+
+
+slide("1. THE PROBLEM", "At Tunghai, almost everything is made inside",
+      '<div style="display:flex;gap:.35in;align-items:flex-start;">'
+      '<div style="flex:0 0 5.6in;">'
+      + card("How Tunghai works today", ul([
+          "Tunghai decides <b>which courses</b> open.",
+          "Tunghai's <b>own teachers</b> teach them.",
+          "Tunghai sets the <b>times</b> and <b>class sizes</b>.",
+          "Tunghai decides <b>when to add</b> a new topic."]), "card", "A CLOSED SYSTEM")
+      + "</div>"
+      '<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:.16in;">'
+      + side("Choice", "Can you find the courses you want?")
+      + side("Time", "Do classes fit your timetable? Are they full?")
+      + side("New topics", "How fast do new fields, such as AI, become courses?")
+      + side("Your future", "Do you learn the skills that jobs need?")
+      + "</div></div>"
+      '<div class="takeaway">As a student, what problems does this closed system cause you? Think about each side.</div>',
+      f"SESSION {SESSION} / THE PROBLEM")
+
+discussion(1, 1, "Discussion 1: What is the problem?",
+           "Find the problems this closed system causes <b>for you as a student</b>: choice, time, new topics, and your future. "
+           "You will solve these problems in Discussion 2.",
+           "your own two problems",
+           ["PROBLEM", "WHO HAS THIS PROBLEM?", "WHY CAN'T THE SCHOOL FIX IT ALONE?"],
+           ["<i>There is no AI course</i>", "<i>Students who want to work at AI companies</i>",
+            "<i>Not enough teachers who can teach AI</i>"], [30, 33, 37])
+
+discussion(2, 2, "Discussion 2: How can we fix these problems?",
+           "Find a fix for your problems from Discussion 1. Tunghai cannot hire many more teachers: "
+           "<b>who outside Tunghai could help?</b>",
+           "a fix for each of your two problems",
+           ["MY PROBLEM (DISCUSSION 1)", "MY FIX", "WHO OUTSIDE TUNGHAI COULD HELP?", "WHAT MUST TUNGHAI KEEP OR CHECK?"],
+           ["<i>There is no AI course</i>", "<i>Count an online AI course for credit</i>", "<i>An online course company</i>",
+            "<i>Check the course quality first; Tunghai still gives the degree</i>"], [22, 26, 22, 30])
+
+def photo(name, credit, h=4.2, w=None):
+    ws = f"width:{w}in;" if w else ""
+    return (f'<div style="flex:none;"><img src="../assets/images/{name}" alt="campus photo" '
+            f'style="height:{h}in;{ws}object-fit:cover;border:1.2px solid #aeb7c1;display:block;">'
+            f'<p style="margin:.05in 0 0;font:400 15px \'Times New Roman\';color:#6b7280;">Photo: {credit}, via Wikimedia Commons</p></div>')
+
+
+def case(logos, name, text, lh=.85):
+    return ('<div class="card" style="display:flex;gap:.25in;align-items:center;padding:.14in .2in;">'
+            + '<div style="display:flex;gap:.1in;flex:none;">' + "".join(logo(x, lh) for x in logos) + "</div>"
+            + f'<div><p style="font-size:27px;margin:0;"><b>{name}</b></p><p style="font-size:25px;margin:.04in 0 0;">{text}</p></div></div>')
+
+
+slide("3. REAL UNIVERSITIES ALREADY DO THIS / 1 OF 3", "Near us: universities in Taiwan",
+      '<div style="display:flex;gap:.35in;align-items:flex-start;">'
+      + photo("photo_ntu_palm.jpg", "Daderot, CC0", h=5.4, w=4.6)
+      + '<div style="flex:1;display:flex;flex-direction:column;gap:.18in;">'
+      + case(["ntu", "ntnu", "ntust"], "NTU System",
+             "Students take courses at the other two schools: up to 1/3 of their credits each term.", lh=1.05)
+      + case([], "Taiwan National University System",
+             "11 national universities, such as NCHU. About 10,000 courses are open to all; 2 courses are free.")
+      + case(["tunghai"], "Tunghai",
+             "Tunghai leads the Central Taiwan AI Resource Center: 15 schools share AI courses.", lh=1.6)
+      + "</div></div>",
+      f"SESSION {SESSION} / REAL CASES: TAIWAN")
+
+slide("3. REAL UNIVERSITIES ALREADY DO THIS / 2 OF 3", "Other countries: the USA and Europe",
+      two('<div style="flex:1;">' + photo("photo_fivecollege.jpg", "Jodamaster, CC BY-SA 4.0", h=3.6, w=6.6)
+          + card("Five College Consortium (USA)", '<p style="font-size:26px">Students of 5 colleges choose from about '
+                 "<b>7,000</b> courses, with no extra fee.</p>", "card\" style=\"margin-top:.15in") + "</div>",
+          '<div style="flex:1;">' + '<div style="height:3.6in;display:flex;align-items:center;justify-content:center;">'
+          + logo("eu", 3.2) + "</div><p style=\"margin:.05in 0 0;font:400 15px 'Times New Roman';color:#6b7280;\">&nbsp;</p>"
+          + card("European Universities (EU)", '<p style="font-size:26px"><b>64+</b> alliances of <b>560+</b> universities: '
+                 "students study at partner universities in other countries.</p>", "card\" style=\"margin-top:.15in") + "</div>"),
+      f"SESSION {SESSION} / REAL CASES: USA AND EUROPE")
+
+slide("3. REAL UNIVERSITIES ALREADY DO THIS / 3 OF 3", "Open to a company: Outlier.org and the University of Pittsburgh",
+      '<div style="display:flex;gap:.4in;align-items:flex-start;">'
+      + photo("photo_pitt_cathedral.jpg", "Crazypaco, CC BY 2.5", h=4.7, w=3.6)
+      + '<div style="flex:1;">' + logo("pitt", 1.9)
+      + card("How it works", ul(["<b>Outlier.org</b>, a company, makes online courses.",
+                                 "The <b>University of Pittsburgh</b> gives 3 credits and an official transcript.",
+                                 "This is the closest real case to your Discussion 2 example: an online course for credit."]),
+             "card")
+      + "</div></div>"
+      + '<div class="takeaway" style="margin-top:.14in;font-size:28px;">The more a university opens, the more choice students get, '
+      "and the more it must check (Rule 3).</div>",
+      f"SESSION {SESSION} / REAL CASES: OPEN TO A COMPANY")
+
+# ---------- 4. Concept ----------
+slide("4. YOU JUST DESIGNED AN OPEN ECOSYSTEM", "Your Discussion 2 table already uses the words",
+      table(["IN YOUR TABLE", "THE STRATEGY WORD", "OPEN TUNGHAI"],
+            [["Who outside Tunghai could help?", "<b>Partner</b>", "Other universities, online course companies, company experts"],
+             ["What must Tunghai keep or check?", "<b>Core</b>", "The degree, the review of every course, students' records"],
+             ["Tunghai itself", "<b>Platform</b>", "Lets partners offer courses and sets the rules"]], [30, 22, 48], fs=30)
+      + '<div class="takeaway">More choice for students, new courses faster, and at a lower cost: '
+      "these are the benefits of an open ecosystem.</div>",
+      f"SESSION {SESSION} / FROM YOUR IDEAS TO THE STRATEGY")
+
+slide("4. THE STRATEGY IN ONE PARAGRAPH", f"What is the {TITLE[4:]}?",
+      '<p class="para">A company opens its product so that outside companies or people, called <b>partners</b>, can build on it. '
+      "The company becomes a <b>platform</b>: it <b>keeps the core</b> and <b>sets the rules</b>, and many partners add products, "
+      "content, or ideas it could never build alone. Customers get more choice, partners get customers, and the platform becomes harder to leave.</p>"
+      '<div class="takeaway">Use it when customers want more than your team can build, outside people can build it, '
       "and you can protect the core and the customers.</div>",
       f"SESSION {SESSION} / STRATEGY OVERVIEW")
 
-# Words
-slide("WORDS YOU NEED FIRST", "Ecosystem, partner, API",
-      term("Ecosystem", "A group of companies that work around one platform and help each other's customers.",
-           "Food Square plus the cooks who run stalls inside it.")
-      + term("Partner<br><span style=\"font-size:24px;color:#526174;\">(outside developer)</span>",
-             "An outside company or person that builds something on your platform.", "a ramen cook who runs a stall in Food Square.")
-      + term("API", "Rules that let one program safely use parts of another program.",
-             "Food Square's shared ordering screen is similar: each stall adds its own menu."),
+slide("4. WORDS YOU NEED FIRST", "Platform, partner, ecosystem",
+      term("Platform", "A company that lets others build on its product and sets the rules.",
+           "an Open Tunghai where other schools and companies offer courses.")
+      + term("Partner", "An outside company or person that builds something on the platform.",
+             "an online course company that offers an AI course for Tunghai credit.")
+      + term("Ecosystem", "The platform plus all its partners and users, who help each other.",
+             "Tunghai, its partner course providers, and its students."),
       f"SESSION {SESSION} / KEY TERMS 1 OF 2")
 
-slide("WORDS YOU NEED FIRST", "Core, revenue share, open innovation",
-      term("Core", "The central parts the platform keeps for itself, because they hold its value and customers' trust.",
-           "Food Square keeps the payment counter, the customer list, and the food-safety rules.")
-      + term("Revenue share", "The part of a partner's sales that the platform keeps.",
-             "a stall sells $1,000; Food Square keeps 20%: $200 for Food Square, $800 for the cook.")
-      + term("Open innovation", "Using ideas and work from people outside the company, such as customers, fans, or partners.",
-             "a snack company lets fans vote for a new chip flavor."),
+slide("4. WORDS YOU NEED FIRST", "Core, revenue share, API",
+      term("Core", "The central parts the platform keeps, because they hold its value and users' trust.",
+           "Tunghai keeps the degree, course review, and students' records.")
+      + term("Revenue share", "How the money from a partner's sales is split with the platform.",
+             "a $100 course fee: the partner gets $70, Tunghai keeps $30.")
+      + term("API", "Rules that let one program safely use parts of another program.",
+             "a partner's online course sends grades straight into Tunghai's records."),
       f"SESSION {SESSION} / KEY TERMS 2 OF 2")
 
-# Rules
-rules = [
-    ("Rule 1", "Open the edges, keep the core",
-     "Let partners add features around your product, but keep the parts that hold your value and customers' trust.",
-     "Food Square opens 8 stall spaces to outside cooks. The payment counter, the customer list, and the food-safety rules stay with Food Square.",
-     "Opening everything, including payments and the customer list, with no control. Partners can misuse it, and the platform loses its value."),
-    ("Rule 2", "Make it worth it for partners to join",
-     "Partners build only if they can earn more than it costs them. Give them customers, tools, and a fair share of the money.",
-     "Food Square keeps 0% of the first $10,000 each stall sells in a year, and 15% after that. New cooks get free equipment for a month.",
-     "Taking a large share of every sale, so cooks cannot cover their costs. No cooks join, and the stalls stay empty."),
-    ("Rule 3", "Set clear rules and check quality",
-     "Customers trust the platform, not each small partner. Check partners before they start, and protect customers.",
-     "Every cook passes a food-safety check and a taste test before opening, and Food Square checks every stall once a month.",
-     "Letting anyone in without checks. One stall that makes customers sick damages trust in the whole food court."),
-    ("Rule 4", "Do not compete unfairly with your partners",
-     "Partners invest time and money because they trust you. Do not copy their products, change the rules suddenly, or push them out.",
-     "Before his own kitchen adds a dish, Adam checks that it does not copy a stall's menu. He tells cooks six months before any rule change.",
-     "Copying the most popular stall's dish at a lower price, or ending a cook's contract with no warning. Other cooks stop joining."),
+# ---------- 5. Big companies ----------
+MAP = [("android", "Google (Android)", "Phone makers such as Samsung, Xiaomi, OPPO make Android phones", "Search, Play Store, Google apps"),
+       ("airbnb", "Airbnb", "Hosts list their own rooms and homes", "The app, payments, reviews"),
+       ("amazon", "Amazon Marketplace", "Outside sellers sell about 60% of all items sold (early 2026)", "Website, customers, payments, delivery"),
+       ("youtube", "YouTube", "Creators upload videos and share the ad money", "Player, ads system, viewers' data"),
+       ("line", "LINE", "Students and artists draw and sell stickers", "Chat app, accounts, payments")]
+slide("5. BIG COMPANIES USE OPEN ECOSYSTEMS", "Each one opens a different part, and keeps a different core",
+      '<table style="table-layout:fixed;"><colgroup><col style="width:9%"><col style="width:19%"><col style="width:42%"><col style="width:30%"></colgroup>'
+      "<tr><th></th><th>COMPANY</th><th>WHAT PARTNERS DO</th><th>WHAT IT KEEPS (CORE)</th></tr>"
+      + "".join(f'<tr><td style="padding:.03in;">{logo(k, .7)}</td><td style="font-size:26px;"><b>{n}</b></td>'
+                f'<td style="font-size:25px;">{d}</td><td style="font-size:25px;">{c}</td></tr>' for k, n, d, c in MAP)
+      + "</table>",
+      f"SESSION {SESSION} / REAL COMPANIES")
+
+slide("5. ACTIVITY / ALONE / 2 MIN / WORKSHEET PART 3", "Find it on your phone",
+      '<p class="statement">Find one thing on your phone that the company did <u>not</u> make itself.</p>'
+      '<div style="display:flex;gap:.5in;margin:.1in 0 .3in;">' + logo("youtube", 1.3) + logo("googleplay", 1.3) + logo("line", 1.3) + "</div>"
+      + ul(["A YouTube video made by a creator", "An app made by a small company", "A LINE sticker set drawn by a student or artist"]).replace(
+          "<ul>", '<ul style="font-size:34px;line-height:1.5;">')
+      + '<div class="takeaway">Write: what it is / which company\'s platform it is on / who made it.</div>',
+      f"SESSION {SESSION} / PHONE ACTIVITY")
+
+# ---------- 6. Rules with Your call ----------
+RULES = [
+    ("Rule 1", "Open the edges, keep the core", "airbnb", "Airbnb",
+     "Guests and hosts are strangers. How should the guest pay?",
+     "Guests pay hosts directly.", "Guests pay Airbnb; Airbnb pays the host after the guest checks in.",
+     "Airbnb chose <b>B</b>. Guests pay through Airbnb, and Airbnb usually sends the money to the host about 24 hours after check-in. "
+     "Payments stay in Airbnb's core, so guests feel safe and hosts get paid.",
+     "Let partners add features around your product, but keep the parts that hold your value and users' trust.",
+     "Tunghai keeps the degree and students' records; partners only teach courses.",
+     "Opening everything, including payments and users' data, with no control."),
+    ("Rule 2", "Make it worth it for partners to join", "youtube", "YouTube, 2007",
+     "People already upload videos for free. YouTube earns money from ads shown with them.",
+     "Keep all the ad money: people upload anyway.", "Share the ad money with the people who make the videos.",
+     "YouTube chose <b>B</b> (YouTube Partner Program, 2007). Today creators receive <b>55%</b> of the ad money from long videos. "
+     "In 2024, YouTube said it had paid creators, artists, and media companies <b>$70 billion</b> in three years.",
+     "Partners build only if they earn more than it costs them. Give them customers, tools, and a fair share.",
+     "Partner teachers need students, an easy online classroom, and fair pay.",
+     "Taking so much that partners cannot cover their costs. Nobody joins."),
+    ("Rule 3", "Set clear rules and check quality", "googleplay", "Google Play",
+     "Millions of new apps arrive every year.",
+     "Put every app in the store at once: faster and cheaper.", "Review every app before users can download it.",
+     "Google chose <b>B</b>. In 2023, Google stopped <b>2.28 million</b> apps that broke its rules from being published on Google Play.",
+     "Users trust the platform, not each small partner. Check partners' work before it reaches users.",
+     "A teacher committee reviews every partner course before it counts for credit.",
+     "Letting anything in without checks. A few bad products hurt trust in the whole platform."),
+    ("Rule 4", "Do not compete unfairly with your partners", "amazon", "Amazon",
+     "Amazon sees which outside sellers' products sell best. Amazon also sells its own products.",
+     "Use sellers' data to make cheaper copies of the best products.", "Do not use sellers' private data for Amazon's own products.",
+     "In 2020, news reports said Amazon staff had used sellers' private data to plan Amazon's own products. "
+     "The EU investigated, and in December 2022 Amazon made a <b>legally binding promise</b> to stop doing this in Europe.",
+     "Partners invest because they trust you. Do not copy their products, change the rules suddenly, or push them out.",
+     "If a partner's course becomes popular, Tunghai does not copy it with a cheaper version.",
+     "Copying a partner's best product, or changing the rules suddenly (see Unity in the bad points)."),
 ]
-for i, (no, title, rule, ex, mistake) in enumerate(rules, 1):
-    pic = (f'<img src="../assets/session_3_4_rule_{i}_hanji.png" alt="{no}: do and avoid" '
-           'style="width:6.6in;height:3.71in;object-fit:contain;flex:none;border:1.2px solid #aeb7c1;">')
-    cards = ('<div style="flex:1;">'
-             + card("Example", f'<p style="font-size:27px">{ex}</p>', "card good", "DO")
-             + card("Common mistake", f'<p style="font-size:27px">{mistake}</p>', "card bad\" style=\"margin-top:.18in", "AVOID") + "</div>")
-    slide(f"THE FOUR RULES / {no.upper()}", f"{no}: {title}",
-          f'<p class="statement" style="font-size:34px;margin-bottom:.16in;">{rule}</p>'
-          '<div style="display:flex;gap:.26in;align-items:flex-start;">' + pic + cards + "</div>",
+
+
+def choice(letter, text):
+    return (f'<div class="card" style="flex:1;"><div style="font:700 60px \'Times New Roman\';color:#991b1b;">{letter}</div>'
+            f'<p style="font-size:34px;">{text}</p></div>')
+
+
+for no, name, lg, comp, q, a, b, happened, rule, tunghai, mistake in RULES:
+    slide(f"6. {no.upper()} / YOUR CALL / WORKSHEET PART 4", f"Your call: {comp}",
+          '<div style="display:flex;gap:.4in;align-items:center;margin-bottom:.25in;">' + logo(lg, 1.3)
+          + f'<p class="statement" style="margin:0;">{q}</p></div>'
+          '<div style="display:flex;gap:.4in;">' + choice("A", a) + choice("B", b) + "</div>"
+          + '<div class="takeaway">Raise your hand for A or B. Write your choice and one reason on your worksheet '
+          "<b>before</b> the answer is shown.</div>",
+          f"SESSION {SESSION} / {no.upper()} YOUR CALL")
+    slide(f"6. THE FOUR RULES / {no.upper()}", f"{no}: {name}",
+          f'<p class="statement" style="font-size:34px;margin-bottom:.18in;">{rule}</p>'
+          + two(flexcard(f"What {comp.split(',')[0]} did", f'<p style="font-size:28px">{happened}</p>', "card good", "WHAT HAPPENED"),
+                '<div style="flex:1;">'
+                + card("For Open Tunghai", f'<p style="font-size:28px">{tunghai}</p>', "card", "APPLY IT")
+                + card("Common mistake", f'<p style="font-size:28px">{mistake}</p>', "card bad\" style=\"margin-top:.18in", "AVOID")
+                + "</div>"),
           f"SESSION {SESSION} / {no.upper()} OF 4")
+    if no in NEWS:
+        news(no, f"SESSION {SESSION} / {no.upper()} IN THE NEWS")
 
-# Examples
-examples = [
-    ("GOOD EXAMPLE 1", "The Shopify App Store", "good",
-     "Shopify helps millions of businesses run online stores. Instead of building every feature itself, it lets outside developers sell "
-     "apps to Shopify stores through its API and app store. In 2021, Shopify announced that developers would keep all of their first "
-     "$1 million in app sales each year, and pay only 15% after that, instead of 20% before.",
-     ["Shopify keeps checkout and payments; partners add thousands of features. <b>(Rule 1)</b>",
-      "A low share lets small developers earn enough to keep building. <b>(Rule 2)</b>",
-      "Shopify reviews apps before they are listed. <b>(Rule 3)</b>"], "Why it is good"),
-    ("GOOD EXAMPLE 2", "LEGO Ideas", "good",
-     "LEGO lets fans post designs for new LEGO sets online. If a design gets 10,000 supporters, LEGO reviews it. "
-     "If LEGO makes the set, the fan designer receives a small share (1%) of its sales.",
-     ["New ideas from fans; LEGO keeps design checks, production, and the brand. <b>(Rule 1)</b>",
-      "Fans get public credit and a share of sales. <b>(Rule 2)</b>",
-      "10,000 supporters plus LEGO's review keep quality high. <b>(Rule 3)</b>"], "Why it is good"),
-    ("BAD EXAMPLE 1", "Twitter and its developers", "bad",
-     "For years, outside apps such as Tweetbot and Twitterrific gave people other ways to read Twitter. In January 2023, Twitter suddenly "
-     "cut these apps off with no warning, then changed its rules to ban them. Twitterrific shut down. In 2023, Twitter also stopped free "
-     "access to its API and began charging developers (from $100 a month).",
-     ["Changed the rules suddenly and pushed out partners who helped it grow. <b>(Rule 4)</b>",
-      "Developers lost their business overnight, so others stopped trusting the platform. <b>(Rule 2)</b>",
-      "Users who liked these apps lost them too."], "Why it is bad"),
-    ("BAD EXAMPLE 2", "Facebook and Cambridge Analytica", "bad",
-     "In 2014, a personality-quiz app on Facebook collected data from its users and their friends, up to 87 million people. "
-     "The data was passed to Cambridge Analytica, a political consulting company. After this became public in 2018, the U.S. Federal "
-     "Trade Commission fined Facebook $5 billion in 2019, partly for failing to control what outside apps did with users' data.",
-     ["Outside apps could reach far more data than they needed. <b>(Rule 1)</b>",
-      "Facebook did not check well what apps did with the data. <b>(Rule 3)</b>",
-      "Users lost trust in the whole platform, not only in one app."], "Why it is bad"),
+# ---------- 7. Good points and bad points ----------
+PC = [
+    ("GOOD POINT 1", "More choice for users", "good", ["android"],
+     "Many companies make Android phones, so people can find a phone at almost every price, from cheap to expensive.",
+     "Google opened the operating system and kept its core (Rule 1)."),
+    ("GOOD POINT 2", "New products come faster and at a lower cost", "good", ["line", "lego"],
+     "<b>LINE:</b> from 2014, anyone could sell stickers. In the first year, 390,000+ creators from 156 countries joined; "
+     "their stickers sold about 8.9 billion yen ($75 million).<br><b>LEGO Ideas:</b> a fan design with 10,000 supporters "
+     "is reviewed by LEGO; if made, the fan gets 1% of sales.",
+     "Fair rewards and a review of every idea (Rules 2 and 3)."),
+    ("GOOD POINT 3", "Users stay, because new content keeps coming", "good", ["youtube", "minecraft"],
+     "<b>YouTube:</b> creators upload new videos every day, so viewers keep coming back.<br>"
+     "<b>Minecraft Marketplace:</b> since 2017, approved creators sell maps and skins in the game; by 2021 they had earned "
+     "more than $350 million.",
+     "Creators earn, and only approved creators can sell (Rules 2 and 3)."),
+    ("BAD POINT 1", "Quality and safety risks", "bad", ["facebook"],
+     "In 2014, a quiz app on Facebook collected data from its users and their friends, up to 87 million people, "
+     "and passed it to a political consulting company. In 2019, the U.S. FTC fined Facebook $5 billion.",
+     "Facebook opened too much users' data and checked too little (Rules 1 and 3 broken)."),
+    ("BAD POINT 2", "Less money from each sale, because it is shared", "bad", ["line"],
+     "A $2 sticker set: the app store takes $0.60. If LINE draws the set itself, it keeps <b>$1.40</b>; "
+     "if a creator draws it, LINE keeps about half, <b>$0.70</b>.",
+     "LINE earns less per set, but sells many more sets."),
+    ("BAD POINT 3", "Partners can turn against you", "bad", ["unity"],
+     "Game studios make games such as Pok&eacute;mon GO with Unity. In September 2023, Unity suddenly announced a fee for every "
+     "game install, even for games already on sale. Developers were angry; Unity apologized within ten days, its CEO left, "
+     "and it canceled the fee in 2024.",
+     "Unity changed the rules suddenly (Rule 4 broken)."),
 ]
-for label, name, kind, story, reasons, why in examples:
-    slide(label, name,
-          two(flexcard("What happened", f"<p>{story}</p>"), flexcard(why, ul(reasons), f"card {kind}")),
+for label, head, kind, logos, story, why in PC:
+    slide(f"7. GOOD AND BAD POINTS / {label}", f"{label.capitalize()}: {head}",
+          '<div style="display:flex;gap:.45in;align-items:flex-start;">'
+          + '<div style="display:flex;flex-direction:column;gap:.3in;">' + "".join(logo(x, 2.0) for x in logos) + "</div>"
+          + '<div style="flex:1;">' + card("What happened", f'<p style="font-size:30px">{story}</p>', "card")
+          + card("The lesson", f'<p style="font-size:30px">{why}</p>', f"card {kind}\" style=\"margin-top:.2in") + "</div></div>",
           f"SESSION {SESSION} / {label}")
+    if label in NEWS:
+        news(label, f"SESSION {SESSION} / {label} IN THE NEWS")
 
-slide("GOOD AND BAD AT A GLANCE", "Which rule made the difference?",
-      "<table><tr><th>EXAMPLE</th><th>RESULT</th><th>THE RULE THAT DECIDED IT</th></tr>"
-      '<tr><td>Shopify App Store</td><td style="color:#2f6b47;font-weight:700">Good</td><td>A deal small developers want (Rule 2)</td></tr>'
-      '<tr><td>LEGO Ideas</td><td style="color:#2f6b47;font-weight:700">Good</td><td>Open to fans, with clear checks (Rules 1 and 3)</td></tr>'
-      '<tr><td>Twitter</td><td style="color:#991b1b;font-weight:700">Bad</td><td>Pushed out its partners overnight (Rule 4)</td></tr>'
-      '<tr><td>Facebook</td><td style="color:#991b1b;font-weight:700">Bad</td><td>Opened user data without control (Rules 1 and 3)</td></tr></table>'
-      '<div class="takeaway">An ecosystem grows when partners can earn and trust you, and customers stay safe.</div>',
-      f"SESSION {SESSION} / EXAMPLE SUMMARY")
+discussion(3, 5, "Discussion 3: Open Tunghai, good and bad points",
+           "Decide what would get better and what could go wrong if Tunghai opened like a platform. "
+           "You will use these answers in Exercise 3.",
+           "one good point and one bad point of your own",
+           ["GOOD OR BAD POINT?", "WHAT WOULD HAPPEN?", "A SIMILAR COMPANY", "IF BAD: WHICH RULE STOPS IT?"],
+           ["<i>Bad point</i>", "<i>Some online courses could be poor</i>", "<i>Facebook: weak checks</i>",
+            "<i>Rule 3: check every course before giving credit</i>"], [16, 28, 26, 30], where="<b>My good point</b> and <b>My bad point</b>")
 
-# Tools
-slide("BEFORE THE EXERCISES / TOOL 1", "Tool 1: Years to build alone",
-      two(flexcard("Formula", "<p>Years to build alone = things customers want / things your team can add per year</p>",
-                   "card", "USED IN EXERCISE 3"),
-          flexcard("Example: Food Square", ul([
-              "Students have also asked for 12 kinds of desserts and drinks.",
-              "The kitchen can add 2 a year.",
-              "12 / 2 = 6 years."]), "card good", "WHAT IT LOOKS LIKE")),
-      f"SESSION {SESSION} / TOOL 1 OF 4")
-
-slide("TOOL PRACTICE / THE CASE", "Practice case: BlockWorld opens a map market",
-      two(flexcard("Until now", ul([
-          "BlockWorld is a phone game: players build worlds with blocks.",
-          "Only BlockWorld's <b>own designers</b> make new maps (game levels).",
-          "Players get bored waiting for new maps."]), "card", "CLOSED"),
-          flexcard("The plan: a Creator Market", ul([
-              "<b>Outside creators</b> (skilled players, small studios) make maps and sell them inside the game.",
-              "BlockWorld keeps a <b>share</b> of each sale.",
-              "BlockWorld keeps the game, payments, and the rules."]), "card", "OPEN"))
-      + '<div class="takeaway">Each tool slide uses Food Square as its example. After each tool, you practice the same tool on BlockWorld. '
-      "Across the four practices, decide whether BlockWorld should open the market, and on what terms.</div>",
-      f"SESSION {SESSION} / PRACTICE CASE")
-
-practice("Practice Tool 1: Can BlockWorld's team keep up alone?",
-         ["Players voted for <b>60</b> new map ideas this year.",
-          "BlockWorld has <b>4</b> designers.",
-          "Each designer makes <b>one map every 2 months</b>.",
-          "Players finish a new map in about <b>one week</b>."],
-         ["<b>(a)</b> How many maps does the team make in a year?",
-          "<b>(b)</b> How many years to make all 60 maps alone?",
-          "<b>(c)</b> BlockWorld wants 52 new maps a year. How many <b>more</b> designers does it need? (Round up.)",
-          "<b>(d)</b> Is building alone realistic? Explain in one sentence."],
-         "TOOL 1")
-
-slide("BEFORE THE EXERCISES / TOOL 2", "Tool 2: Value of customers kept and won",
-      two(flexcard("Formula", "<p>Value = (customers who stay instead of leaving + new customers) x profit per customer per year</p>",
-                   "card", "USED IN EXERCISE 3"),
-          flexcard("Example: Food Square", ul([
-              "A new ramen stall keeps 5 regular customers who would have left and brings 10 new ones.",
-              "Each brings $600 a year: (5 + 10) x $600 = $9,000."]), "card good", "WHAT IT LOOKS LIKE")),
-      f"SESSION {SESSION} / TOOL 2 OF 4")
-
-practice("Practice Tool 2: Is the market worth its cost?",
-         ["<b>10,000</b> paying players spend <b>$24</b> a year each.",
-          "Last year <b>2,000</b> of them quit, mostly because they were bored.",
-          "Expected: the market stops <b>25%</b> of these from quitting and brings <b>800</b> new paying players.",
-          "Running the market costs <b>$20,000</b> a year."],
-         ["<b>(a)</b> How many players does BlockWorld keep?",
-          "<b>(b)</b> Value of players kept and won.",
-          "<b>(c)</b> The value if the market stops only <b>10%</b> and brings only <b>300</b> new players.",
-          "<b>(d)</b> Does each case cover the $20,000 cost?"],
-         "TOOL 2")
-
-slide("BEFORE THE EXERCISES / TOOL 3", "Tool 3: Revenue share for the platform and the partner",
-      two(flexcard("Formula", "<p>Platform's share = partner's sales x share %</p><p>Partner keeps = partner's sales - platform's share</p>",
-                   "card", "USED IN EXERCISES 2 AND 3"),
-          flexcard("Example: Food Square", ul([
-              "The ramen stall sells $30,000 a year; Food Square keeps 15%.",
-              "Food Square gets $4,500; the cook keeps $25,500."]), "card good", "WHAT IT LOOKS LIKE")),
-      f"SESSION {SESSION} / TOOL 3 OF 4")
-
-practice("Practice Tool 3: Which share keeps creators building?",
-         ["A creator sells maps for <b>$2</b> each and sells <b>6,000</b> a year.",
-          "Making the maps costs the creator <b>$9,000</b> a year (time and software).",
-          "Three rules: keep <b>30%</b>; keep <b>20%</b>; or keep <b>0% of the first $5,000</b> and 20% after that."],
-         ["<b>(a)</b> Under each rule: what BlockWorld gets and what the creator keeps.",
-          "<b>(b)</b> Under which rules does the creator earn more than its cost?",
-          "<b>(c)</b> At what share would the creator exactly break even?",
-          "<b>(d)</b> Which rule should BlockWorld choose? Explain with Rule 2."],
-         "TOOL 3")
-
-slide("BEFORE THE EXERCISES / TOOL 4", "Tool 4: Trade-off and decision rule (from Session 2.1)",
-      two(flexcard("Trade-off", "<p>What you give up to get something you value more.</p>"
-                   "<p><i>Food Square: Adam gives up the full profit of cooking everything himself (he keeps only a share of stall sales) "
-                   "to offer many more kinds of food much faster.</i></p>", "card", "MEMO BULLET 2"),
-          flexcard("Decision rule", "<p>A promise, written before you start, about which result would make you change your decision.</p>"
-                   '<p><i>Food Square: "If a stall sells less than $2,000 a month for three months in a row, we will give its space to another cook."</i></p>',
-                   "card", "MEMO BULLET 3")),
-      f"SESSION {SESSION} / TOOL 4 OF 4")
-
-practice("Practice Tool 4: Should BlockWorld check every map?",
-         ["Creators will publish about <b>4,000</b> maps a year.",
-          "Checking costs <b>$1</b> per map.",
-          "Without checks, <b>2%</b> of maps are broken or have bad content.",
-          "Each bad map makes about <b>15</b> paying players quit ($24 a year each)."],
-         ["<b>(a)</b> How many bad maps a year without checks?",
-          "<b>(b)</b> What is the value lost from bad maps?",
-          "<b>(c)</b> Trade-off: BlockWorld pays $____ to protect $____. Which rule is this?",
-          "<b>(d)</b> Write a decision rule with a number, a time, and an action."],
-         "TOOL 4")
-
-slide("TOOL PRACTICE / CHECK YOUR ANSWERS", "BlockWorld, Tools 1 and 2: too slow alone; worth it only if players stay",
-      '<div class="card good">' + ul([
-          "<b>Tool 1:</b> (a) 6 maps per designer a year, so 4 x 6 = <b>24</b>. (b) 60 / 24 = <b>2.5 years</b>. "
-          "(c) 52 / 6 = 8.7, so 9 in total: <b>5 more</b>.",
-          "(d) No: hiring 5 more designers is slow and expensive, while many outside creators can make maps right away.",
-          "<b>Tool 2:</b> (a) 2,000 x 25% = <b>500</b>. (b) (500 + 800) x $24 = <b>$31,200</b>. "
-          "(c) (200 + 300) x $24 = <b>$12,000</b>.",
-          "(d) The first case covers the cost ($11,200 left); the second does not (<b>-$8,000</b>). "
-          "The market works only if it really keeps players and brings new ones."]) + "</div>",
-      "TOOL PRACTICE / ANSWER KEY 1 OF 2")
-
-slide("TOOL PRACTICE / CHECK YOUR ANSWERS", "BlockWorld, Tools 3 and 4: a fair share and checks",
-      '<div class="card good">' + ul([
-          "<b>Tool 3:</b> (a) sales $12,000. 30%: <b>$3,600</b> / creator <b>$8,400</b>. 20%: <b>$2,400</b> / <b>$9,600</b>. "
-          "0% of first $5,000: 20% x $7,000 = <b>$1,400</b> / <b>$10,600</b>.",
-          "(b) Only 20% and the 0%-first rule. (c) $3,000 / $12,000 = <b>25%</b>. "
-          "(d) The 0%-first rule: small creators clearly earn more than they spend, so many join (Rule 2).",
-          "<b>Tool 4:</b> (a) 4,000 x 2% = <b>80</b>. (b) 80 x 15 x $24 = <b>$28,800</b>. "
-          "(c) pay <b>$4,000</b> to protect <b>$28,800</b>: <b>Rule 3</b>.",
-          '(d) Example: "If more than 1% of live maps are reported as broken in the first three months, we will add a second review step."']) + "</div>",
-      "TOOL PRACTICE / ANSWER KEY 2 OF 2")
-
-# Exercise 1
-E1_TD = 'style="font-size:24px;padding:.06in .09in;"'
-E1_ROWS = [
-    ("<i>Example: an e-book store lets small publishers sell their own books</i>", "<i>Small publishers</i>",
-     "<i>Payments, price rules, reading app</i>", "<i>Open</i>", "<i>Rule 1</i>"),
-    ("(a) A game console lets outside studios sell games in its online store", "", "", "", ""),
-    ("(b) A bubble tea shop hires one more staff member", "", "", "", ""),
-    ("(c) A food delivery app lets restaurants list menus and keeps a share of each order", "", "", "", ""),
-    ("(d) A phone maker makes its phones work only with its own chargers", "", "", "", ""),
-    ("(e) A music app lets independent musicians upload songs and pays them per play", "", "", "", ""),
-    ("(f) A snack company invites fans to send ideas for new chip flavors", "", "", "", ""),
+# ---------- 9. Tools ----------
+TOOLS = [
+    ("Tool 1", "Open or keep (Rule 1)",
+     "For each part of the product: does it hold our value or our users' trust? <b>Yes = keep</b> (core). <b>No = open</b> to partners.",
+     "<b>Open:</b> teaching extra courses (AI, game design, languages).<br><b>Keep:</b> the degree, course review, grades and records."),
+    ("Tool 2", "Partner deal check (Rule 2)",
+     "A partner joins only if it can say yes to all three: <b>Customers</b> (many buyers?), <b>Tools</b> (easy to start?), "
+     "<b>Money</b> (earn more than my costs?).",
+     "Customers: thousands of students. Tools: Tunghai's online classroom. Money: a fair share of each course fee."),
+    ("Tool 3", "Risk check (Rule 3)",
+     "What is the worst thing a partner could do to our users? For each risk, write one check that stops it.",
+     "Risk: an easy course gives credit without real learning. Check: a teacher committee reviews every course plan, and students rate every course."),
+    ("Tool 4", "Trade-off and decision rule (from Session 2.1)",
+     "<b>Trade-off:</b> what you give up to get something you value more. <b>Decision rule:</b> a number, a time, and an action that would change your decision.",
+     "Tunghai gives up some control and shares course fees to offer many more courses quickly. "
+     "\"If a partner course is rated below 3 out of 5 for two terms, we will stop offering it.\""),
 ]
-slide("EXERCISE 1 / EASY / 20 MIN", "Open ecosystem or not? Fill in the table",
+for i, (no, name, q, ex) in enumerate(TOOLS, 1):
+    slide(f"9. BEFORE THE EXERCISES / {no.upper()}", f"{no}: {name}",
+          two(flexcard("The question to ask", f"<p>{q}</p>", "card", "THINKING TOOL"),
+              flexcard("Example: Open Tunghai", f"<p>{ex}</p>", "card good", "WHAT IT LOOKS LIKE")),
+          f"SESSION {SESSION} / TOOL {i} OF 4")
+
+# ---------- Exercise 1 ----------
+slide("EXERCISE 1 / EASY / 10 MIN / WORKSHEET PART 6", "Open ecosystem or not?",
       task("For each move, ask: <b>Does someone outside the company add something?</b> <b>What does the company keep?</b> "
            "Someone outside adds something + the company keeps the core = open ecosystem.")
-      + '<table style="table-layout:fixed;"><colgroup><col style="width:40%"><col style="width:16%"><col style="width:18%">'
-      '<col style="width:13%"><col style="width:13%"></colgroup>'
-      "<tr><th>MOVE</th><th>WHO OUTSIDE ADDS?</th><th>WHAT THE COMPANY KEEPS</th><th>ANSWER</th><th>WHY (RULE)</th></tr>"
-      + "".join("<tr>" + "".join(f"<td {E1_TD}>{c}</td>" for c in r) + "</tr>" for r in E1_ROWS) + "</table>",
+      + table(["MOVE", "WHO OUTSIDE ADDS?", "WHAT THE COMPANY KEEPS", "OPEN OR NOT?", "RULE"],
+              [["<i>Example: an e-book store lets small publishers sell their own books</i>", "<i>Small publishers</i>",
+                "<i>Payments, price rules, reading app</i>", "<i>Open</i>", "<i>Rule 1</i>"],
+               ["(a) A food delivery app lets local restaurants list menus and keeps a share of each order", "", "", "", ""],
+               ["(b) A bubble tea shop hires one more staff member", "", "", "", ""],
+               ["(c) A music app lets independent musicians upload songs and pays them per play", "", "", "", ""],
+               ["(d) A phone maker makes its phones work only with its own chargers", "", "", "", ""]],
+              [40, 16, 20, 12, 12], fs=25),
       "EXERCISE 1 / WORKSHEET")
 
-slide("EXERCISE 1 / CHECK YOUR ANSWER", "Who outside adds something, and what does the company keep?",
-      '<table style="table-layout:fixed;"><colgroup><col style="width:22%"><col style="width:20%"><col style="width:32%"><col style="width:26%"></colgroup>'
-      "<tr><th>MOVE</th><th>WHO OUTSIDE ADDS?</th><th>COMPANY KEEPS</th><th>ANSWER</th></tr>"
-      "<tr><td>(a) Game store</td><td>Studios</td><td>The store and its rules</td><td>Open (Rule 1)</td></tr>"
-      "<tr><td>(b) One more staff</td><td>Nobody</td><td>-</td><td>Not open</td></tr>"
-      "<tr><td>(c) Delivery app</td><td>Restaurants</td><td>Payments, delivery rules, data</td><td>Open (Rules 1, 2)</td></tr>"
-      "<tr><td>(d) Own chargers only</td><td>Nobody</td><td>Closed to outsiders</td><td>Not open</td></tr>"
-      "<tr><td>(e) Music app</td><td>Musicians</td><td>Player, payments, rules</td><td>Open (Rules 1, 2)</td></tr>"
-      "<tr><td>(f) Chip flavors</td><td>Fans (ideas)</td><td>Tests, production, brand</td><td>Open innovation</td></tr></table>",
-      "EXERCISE 1 / ANSWER KEY")
-
-# Exercise 2
-slide("EXERCISE 2 / MEDIUM / 30 MIN", "Design a deal that partners want: CupCorner",
-      task("Which revenue-share rule should CupCorner choose? <b>Step 1:</b> fill in the calculation table (next slide). "
-           "<b>Step 2:</b> recommend a rule with the template (slide after).")
-      + two(flexcard("The partner", ul([
-          "<b>CupCorner</b> is a chain of <b>20</b> cafés.",
-          "<b>Rosie's Bakery</b>, a small local bakery, wants to sell its pastries in all 20 cafés.",
-          "Each café sells <b>10</b> of Rosie's pastries a month, at <b>$4</b> each.",
-          "Baking and delivery cost the bakery <b>$8,000</b> a year."]), "card", "SCENARIO"),
-          flexcard("Three rules", ul([
-              "Keep <b>30%</b> of the bakery's sales.",
-              "Keep <b>15%</b>.",
-              "Keep <b>0% of the first $10,000</b> a year (15% after that)."]), "card", "REVENUE SHARE")),
+# ---------- Exercise 2 ----------
+slide("EXERCISE 2 / MEDIUM / 25 MIN / WORKSHEET PART 7", "Fix FilterLab's plan",
+      task("For each of the six plan points: good or bad? Which rule? Fix every bad point in one sentence. "
+           "Then warn the CEO about the most dangerous point.")
+      + two(flexcard("FilterLab", ul(["A photo app with <b>5 million</b> users.",
+                                       "Until now, its own team made all the filters.",
+                                       "CEO <b>Ryan Brooks</b> plans a <b>Filter Store</b>: outside creators make and sell filters."]),
+                     "card", "SCENARIO"),
+            flexcard("Ryan's plan", '<ol style="margin:0;padding-left:.35in;font-size:24px;line-height:1.22;">'
+                     "<li style=\"font-size:29px;line-height:1.25;margin-top:.07in;\">Creators see buyers' phone numbers and photos.</li>"
+                     "<li style=\"font-size:29px;line-height:1.25;margin-top:.07in;\">FilterLab keeps 80% of every sale.</li>"
+                     "<li style=\"font-size:29px;line-height:1.25;margin-top:.07in;\">New filters go on sale at once, with no review.</li>"
+                     "<li style=\"font-size:29px;line-height:1.25;margin-top:.07in;\">Popular filters get a free FilterLab copy.</li>"
+                     "<li style=\"font-size:29px;line-height:1.25;margin-top:.07in;\">Free filter-making tool; new creators on the home page for a week.</li>"
+                     "<li style=\"font-size:29px;line-height:1.25;margin-top:.07in;\">Three months' notice before any rule change.</li></ol>", "card", "SIX POINTS")),
       "EXERCISE 2 / SCENARIO")
 
-slide("EXERCISE 2 / STEP 1", "Fill in the table: one row at a time",
-      task("Calculate each row and write the result in the last column. Later rows use earlier rows.")
-      + worksheet([
-          ("Pastries sold in a year", "20 x 10 x 12"),
-          ("Pastry sales in a year", "row 1 x $4"),
-          ("Bakery keeps if CupCorner keeps 30%", "row 2 - row 2 x 30%"),
-          ("Bakery keeps if CupCorner keeps 15%", "row 2 - row 2 x 15%"),
-          ('Bakery keeps with "0% of the first $10,000"', "is row 2 below $10,000?"),
-          ("Which rules leave the bakery more than its $8,000 cost?", "compare rows 3 to 5"),
-          ("What CupCorner gives up with the third rule instead of 30%", "row 2 x 30%"),
-      ], td='style="font-size:28px;padding:.07in .1in;"'),
-      "EXERCISE 2 / CALCULATION TABLE")
-
-slide("EXERCISE 2 / STEP 2", "Recommend a rule",
-      task("Copy the template. Replace every [bracket] with your numbers from Step 1 and your own words. The example shows a finished answer.")
-      + two(tbox("TEMPLATE",
-                 "Under [rule], the partner keeps $[amount], which is [more / less] than its cost of $[cost],\n"
-                 "so partners [will / will not] want to join.\n"
-                 "We should choose [rule], because [Rule 2 reason],\n"
-                 "even though we give up $[amount] a year from this partner."),
-            tbox("WORKED EXAMPLE: A BOOKSTORE SELLS AN ARTIST'S POSTCARDS ($20,000 SALES, $15,000 COST; 30% OR 10%)",
-                 "Under 30%, the artist keeps $14,000, which is less than the cost of $15,000, so artists will not want to join.\n"
-                 "Under 10%, the artist keeps $18,000, which is more than the cost.\n"
-                 "We should choose 10%, because partners must earn more than they spend (Rule 2), "
-                 "even though we give up $4,000 a year from this artist ($6,000 - $2,000).")),
+slide("EXERCISE 2 / STEP 2", "Warn the CEO",
+      task("Copy the template and replace every [bracket]. The example uses a different platform.")
+      + two(tbox("TEMPLATE", "The most dangerous point is [number], because [what could happen to users or creators].\n"
+                             "It breaks [rule], so we should [your fix]."),
+            tbox("WORKED EXAMPLE: A FOOD DELIVERY APP",
+                 "The most dangerous point is the home addresses, because a restaurant worker could visit or bother "
+                 "a customer later. It breaks Rule 1, so we should show the address only until the food is delivered.")),
       "EXERCISE 2 / TEMPLATE AND WORKED EXAMPLE")
 
-slide("EXERCISE 2 / CHECK YOUR ANSWER", "Only a low share leaves the partner a profit",
-      '<div class="card good">' + ul([
-          "<b>Row 1:</b> <b>2,400</b> pastries. <b>Row 2:</b> <b>$9,600</b>.",
-          "<b>Row 3:</b> $9,600 - $2,880 = <b>$6,720</b>. <b>Row 4:</b> $9,600 - $1,440 = <b>$8,160</b>. "
-          "<b>Row 5:</b> <b>$9,600</b> (below $10,000, so 0%).",
-          "<b>Row 6:</b> only 15% and the 0%-first rule; 15% leaves just $160. <b>Row 7:</b> <b>$2,880</b>.",
-          "<b>Step 2:</b> choose \"0% of the first $10,000\": small partners must earn more than they spend (Rule 2). "
-          "CupCorner gives up $2,880 a year for more local partners and more choice."]) + "</div>",
-      "EXERCISE 2 / ANSWER KEY")
+# ---------- Exercise 3 ----------
+slide("EXERCISE 3 / HARD / 50 MIN / WORKSHEET PART 8", "Open Tunghai: a proposal to the president",
+      task("Write a proposal for an Open Tunghai where outside partners offer courses for credit. "
+           "<b>Step 1:</b> fill in the plan. <b>Step 2:</b> write a 3-bullet memo. <b>Step 3:</b> present it in 2 minutes.")
+      + table(["STEP 1: QUESTION", "USE"],
+              [["1. What will Tunghai open? Who are the partners?", "Tool 1; your worksheet Part 2"],
+               ["2. What will Tunghai keep?", "Tool 1"],
+               ["3. Why will partners join? Customers, tools, money", "Tool 2"],
+               ["4. What is the worst risk, and what check stops it?", "Tool 3; your worksheet Part 5"]], [70, 30], fs=29),
+      "EXERCISE 3 / PLAN")
 
-# Exercise 3
-slide("EXERCISE 3 / HARD / 50 MIN", "Cook everything yourself, or open stalls?",
-      task("Help Adam choose A or B for the next 12 months. <b>Step 1:</b> calculate (next slide). <b>Step 2:</b> write a memo. "
-           "<b>Step 3:</b> present it in 2 minutes.")
-      + '<p style="font-size:27px;margin:0 0 .12in;color:#172033;"><b>Today:</b> 400 regulars / $600 profit a year each / 30 kinds wanted / 3 new dishes a year.</p>'
-      + two(flexcard("Option A: Cook more yourself", "<p>One more cook and new equipment: <b>$48,000</b> a year. The kitchen adds <b>3</b> more dishes a year.</p>"
-                     "<p>Expect <b>20</b> fewer regulars to leave and <b>20</b> new regulars.</p>", "card", "BUILD ALONE"),
-            flexcard("Option B: Open stalls to outside cooks", "<p>8 stall spaces and a shared ordering screen: <b>$15,000</b> once; "
-                     "food-safety inspector <b>$500</b> a month.</p>"
-                     "<p>Expect 8 cooks, <b>30</b> fewer leaving, <b>40</b> new regulars. Stall sales <b>$15,000</b> a month; Food Square keeps <b>10%</b>.</p>",
-                     "card", "OPEN ECOSYSTEM")),
-      "EXERCISE 3 / SCENARIO: 12 MONTHS")
-
-slide("EXERCISE 3 / STEP 1", "Fill in the table before you decide (Tools 1 to 3)",
-      task("Calculate each row and write the result in the last column. Later rows use earlier rows.")
-      + worksheet([
-          ("Years to add all 30 kinds alone, today (Tool 1)", "30 / 3"),
-          ("Years with one more cook", "30 / 6"),
-          ("A: value of customers kept and won (Tool 2)", "(20 + 20) x $600"),
-          ("A: result", "row 3 - $48,000"),
-          ("B: costs", "$15,000 + 12 x $500"),
-          ("B: value of customers kept and won (Tool 2)", "(30 + 40) x $600"),
-          ("B: revenue share (Tool 3)", "12 x $15,000 x 10%"),
-          ("B: result", "row 6 + row 7 - row 5"),
-          ("B if only 3 cooks come: 10 fewer leave, 10 new, sales $5,000 a month",
-           "(10 + 10) x $600 + 12 x $5,000 x 10% - row 5"),
-      ], td='style="font-size:25px;padding:.05in .1in;"'),
-      "EXERCISE 3 / CALCULATION TABLE")
-
-slide("EXERCISE 3 / STEP 2", "Write a 3-bullet memo to Adam (Tool 4)",
-      task("Copy the template. Replace every [bracket] with your choice, your numbers from Step 1, and your own words. "
-           "The next slide shows a finished memo for CupCorner.")
-      + '<div class="small-label">TEMPLATE</div>' + tmpl(
-          "To: [owner name], [company]\n"
-          "1. Decision and evidence: We should choose [option] because [the rule it follows] and [one number from your calculation].\n"
+slide("EXERCISE 3 / STEP 2", "Write a 3-bullet memo to the president (Tool 4)",
+      '<div class="small-label">TEMPLATE</div>' + tmpl(
+          "To: The President, Tunghai University\n"
+          "1. Decision and evidence: We should open [what] to [which partners] because [the rule it follows] "
+          "and [one problem from Discussion 1 that it solves].\n"
           "2. Biggest risk and trade-off: The weakest point is [risk]. We give up [what we lose] to gain [what we protect or win].\n"
           "3. Next step and decision rule: In the next six months we will [one action] and measure [one number]. "
           "We will change this decision if [result].")
       + '<div class="takeaway"><b>Step 3:</b> give a 2-minute presentation using your three bullets.</div>',
       "EXERCISE 3 / MEMO TEMPLATE")
 
-slide("EXERCISE 3 / WORKED EXAMPLE", "CupCorner: which revenue share?",
-      tmpl("To: Grace Parker, CEO, CupCorner\n"
-           "1. Decision and evidence: We should keep 0% of the first $10,000 each partner sells, because small partners must earn "
-           "more than they spend (Rule 2): Rosie's Bakery keeps $9,600, above its $8,000 cost.\n"
-           "2. Biggest risk and trade-off: The weakest point is that we earn almost nothing from small partners at first. "
-           "We give up $2,880 a year from this bakery to attract more local partners and give customers more choice.\n"
-           "3. Next step and decision rule: In the next six months we will invite 10 local bakers and count how many sell in our cafés. "
-           "We will change this decision if fewer than 4 bakers are selling by then."),
+slide("EXERCISE 3 / WORKED EXAMPLE", "FilterLab: open the Filter Store?",
+      tmpl("To: Ryan Brooks, CEO, FilterLab\n"
+           "1. Decision and evidence: We should open the Filter Store to outside creators with a fair share and a review of every filter, "
+           "because partners must earn more than they spend (Rule 2) and users must stay safe (Rule 3): our team makes only a few filters, "
+           "but creators can make thousands.\n"
+           "2. Biggest risk and trade-off: The weakest point is that a few creators may upload copied or harmful filters. "
+           "We give up speed and pay for reviews to protect our users' trust.\n"
+           "3. Next step and decision rule: In the next six months we will invite 200 creators and count how many filters pass review. "
+           "We will change the plan if fewer than 50 creators have a filter on sale by then."),
       "EXERCISE 3 / WORKED EXAMPLE")
 
-slide("EXERCISE 3 / CHECK YOUR ANSWER", "Opening wins if cooks come, and loses if they do not",
-      '<div class="card">' + ul([
-          "<b>Row 1:</b> <b>10 years</b>. <b>Row 2:</b> <b>5 years</b>: cooking everything alone is too slow.",
-          "<b>Row 3:</b> <b>$24,000</b>. <b>Row 4:</b> $24,000 - $48,000 = <b>-$24,000</b>.",
-          "<b>Row 5:</b> <b>$21,000</b>. <b>Row 6:</b> <b>$42,000</b>. <b>Row 7:</b> <b>$18,000</b>. "
-          "<b>Row 8:</b> $42,000 + $18,000 - $21,000 = <b>$39,000</b>.",
-          "<b>Row 9:</b> $12,000 + $6,000 - $21,000 = <b>-$3,000</b>."]) + "</div>",
-      "EXERCISE 3 / ANSWER KEY 1 OF 2")
-
-slide("EXERCISE 3 / CHECK YOUR ANSWER", "What a strong memo looks like",
-      '<div class="card good">' + ul([
-          "Usually chooses Option B, but says the key question is Rule 2: will cooks want to open stalls?",
-          "Protects the core: the payment counter and the customer list stay with Food Square (Rule 1).",
-          "Plans a cook-friendly share and food-safety checks (Rules 2 and 3).",
-          'Gives a decision rule: "If fewer than 5 stalls are open after six months, we will lower our share or give free equipment to new cooks."']) + "</div>",
-      "EXERCISE 3 / ANSWER KEY 2 OF 2")
-
-# Success check and references
-slide("SUCCESS CHECK", "Can you do these three things?",
+# ---------- Wrap-up ----------
+slide("WRAP-UP / SUCCESS CHECK", "Can you do these three things?",
       '<div class="flow" style="grid-template-columns:repeat(3,1fr);">'
-      '<div class="card"><div class="n">01</div><p>Explain an open ecosystem with the words platform, partner, API, core, and revenue share.</p></div>'
-      '<div class="card"><div class="n">02</div><p>Design a revenue share that partners want to join.</p></div>'
-      '<div class="card"><div class="n">03</div><p>Compare building alone with opening to partners and write a decision rule.</p></div></div>'
-      '<div style="margin-top:.3in;"><div class="small-label">REFERENCES</div>'
-      '<p class="ref">Chesbrough, H. W. (2003). Open Innovation. Harvard Business School Press.</p>'
-      '<p class="ref">Parker, G. G., Van Alstyne, M. W., &amp; Choudary, S. P. (2016). Platform Revolution. W. W. Norton.</p>'
-      '<p class="ref">CNBC (2021, June 29). Shopify cuts app store fees for developers on first $1 million in revenue.</p>'
-      '<p class="ref">LEGO. What happens to my product idea after I reach 10,000 supporters?</p>'
-      '<p class="ref">TechCrunch (2023, January 19). Twitter third-party apps Tweetbot and Twitterrific stop working.</p>'
-      '<p class="ref">Federal Trade Commission (2019, July 24). FTC imposes $5 billion penalty on Facebook.</p></div>',
+      '<div class="card"><div class="n">01</div><p>Explain an open ecosystem with the words platform, partner, core, revenue share, and API, and give a big-company example.</p></div>'
+      '<div class="card"><div class="n">02</div><p>Design a deal that partners want to join and rules that protect users.</p></div>'
+      '<div class="card"><div class="n">03</div><p>Compare the good and bad points of opening, and write a decision rule.</p></div></div>'
+      '<div class="takeaway">Submit your worksheet: save it as PDF, name it StudentID_FirstName_Open.pdf '
+      '(example: s1234567_Kevin_Open.pdf), and upload it to iLearn by the end of class.</div>',
       f"SESSION {SESSION} / WRAP-UP")
 
+slide("REFERENCES", "Sources",
+      "".join(f'<p class="ref" style="font-size:21px;margin-bottom:.07in;">{r}</p>' for r in [
+          "Chesbrough, H. W. (2003). Open Innovation. Harvard Business School Press.",
+          "Parker, G. G., Van Alstyne, M. W., &amp; Choudary, S. P. (2016). Platform Revolution. W. W. Norton.",
+          "Airbnb Help Center. When you'll get your payout.",
+          "YouTube Help. YouTube Partner Program overview: revenue share. Fortune (2024, February 6). YouTube CEO Neal Mohan's letter.",
+          "Google Security Blog (2024, April). How we fought bad apps and bad actors in 2023.",
+          "CNBC (2022, December 20). Amazon reaches settlement with EU on antitrust case. Marketplace Pulse (2026). Amazon is regaining 1P unit share.",
+          "LINE Corporation (2015, May). LINE Creators Market first-year statistics. LEGO. What happens after 10,000 supporters?",
+          "PC Gamer (2021). Minecraft modders have sold a billion mods for more than $350M.",
+          "Federal Trade Commission (2019, July 24). FTC imposes $5 billion penalty on Facebook.",
+          "Axios (2023, September 22). Unity apologizes. The Register (2024, September 12). Unity cancels runtime fees."]),
+      f"SESSION {SESSION} / REFERENCES")
 
-# Answer keys go to the end of the deck, so students cannot copy them during the exercises
-answer_keys = [sl for sl in slides if "CHECK YOUR ANSWER" in sl[0]]
-slides = [sl for sl in slides if "CHECK YOUR ANSWER" not in sl[0]]
-slide("ANSWER KEY", "Answers to the practice and exercises",
+# ---------- Answer keys (moved to the end) ----------
+slide("ANSWER KEY", "Answers to the activities and exercises",
       '<p class="statement" style="font-weight:400;">Open these slides only after you finish. '
-      "Compare your numbers and reasons with the answers, and ask about any difference.</p>",
+      "Compare your answers and reasons, and ask about any difference.</p>",
       f"SESSION {SESSION} / ANSWER KEY")
-slides += answer_keys
+
+slide("ANSWER KEY / YOUR CALL AND EXERCISE 1", "Your call and Exercise 1",
+      '<div class="card good">' + ul([
+          "<b>Your call:</b> Airbnb, YouTube, and Google chose <b>B</b> and grew. Amazon was accused of doing <b>A</b> and had to promise to stop in Europe.",
+          "<b>(a)</b> Restaurants add menus; the app keeps payments, delivery rules, customer data: <b>open</b> (Rules 1, 2).",
+          "<b>(b)</b> Nobody outside: <b>not open</b>. <b>(d)</b> Closed to outsiders: <b>not open</b>.",
+          "<b>(c)</b> Musicians add songs; the app keeps the player, payments, rules: <b>open</b> (Rules 1, 2)."]) + "</div>",
+      "ANSWER KEY 1 OF 3")
+
+slide("ANSWER KEY / EXERCISE 2", "FilterLab: four bad points, two good",
+      '<div class="card good">' + ul([
+          "<b>1 Bad, Rule 1:</b> creators see only sales numbers. <b>2 Bad, Rule 2:</b> keep about half, or 0% of a new creator's first sales.",
+          "<b>3 Bad, Rule 3:</b> review every filter; reject copied or harmful ones. <b>4 Bad, Rule 4:</b> never copy; promote the creator instead.",
+          "<b>5 Good, Rule 2:</b> tools and customers. <b>6 Good, Rule 4:</b> no sudden changes.",
+          "Most dangerous: usually <b>1</b> (users' private data and photos), though 3 or 4 can be argued well."]) + "</div>",
+      "ANSWER KEY 2 OF 3")
+
+slide("ANSWER KEY / EXERCISE 3", "What a strong Open Tunghai proposal looks like",
+      '<div class="card good">' + ul([
+          "Opens extra courses to other universities, online course companies, or company experts.",
+          "Keeps the degree, course review, grades, and records (Rule 1); gives partners students, tools, and fair pay (Rule 2).",
+          "Names a real risk, such as easy courses that give credit without learning, with a check: committee review and student ratings (Rule 3).",
+          'Decision rule: "If a partner course is rated below 3 out of 5 for two terms, we will stop offering it."']) + "</div>",
+      "ANSWER KEY 3 OF 3")
+
+
+
+def slide_refs():
+    """Slide numbers each worksheet part should look at (read by build_session_3_4_worksheet.py)."""
+    def nums(pred):
+        return [i for i, sl in enumerate(slides, 1) if pred(sl[0], sl[1])]
+
+    def span(xs):
+        return f"{xs[0]}" if len(xs) == 1 else f"{xs[0]}–{xs[-1]}"
+    problem = nums(lambda e, t: e == "THE PROBLEM")
+    d = {n: nums(lambda e, t, n=n: f"WORKSHEET PART {n}" in e) for n in range(1, 9)}
+    rules = nums(lambda e, t: e.startswith("THE FOUR RULES / RULE"))
+    calls = nums(lambda e, t: "YOUR CALL / WORKSHEET PART 4" in e)
+    goodbad = nums(lambda e, t: e.startswith("GOOD AND BAD POINTS"))
+    tools = nums(lambda e, t: e.startswith("BEFORE THE EXERCISES"))
+    bigco = nums(lambda e, t: e.startswith("BIG COMPANIES"))
+    ex2 = nums(lambda e, t: e.startswith("EXERCISE 2"))
+    ex3 = nums(lambda e, t: e.startswith("EXERCISE 3"))
+    def r(sl, ws=""):
+        return {"slides": sl, "worksheet": ws}
+    return {
+        "1": r(f"{span(problem + d[1])} (the problem and Discussion 1)"),
+        "2": r(f"{span(d[2])} (Discussion 2)", "your problems in Part 1"),
+        "3": r(f"{span(bigco + d[3])} (big companies and the phone activity)"),
+        "4": r(f"{', '.join(map(str, calls))} (one choice before each rule)"),
+        "5": r(f"{span(goodbad)} (good and bad points with company examples) and {span(d[5])} (Discussion 3)",
+               "your fixes in Part 2"),
+        "6": r(f"{span(d[6])} (the moves) and {', '.join(map(str, rules))} (the four rules)"),
+        "7": r(f"{span(ex2)} (FilterLab's plan and the template) and {', '.join(map(str, rules))} (the four rules)"),
+        "8": r(f"{span(ex3)} (task, memo template, worked example) and {span(tools)} (the four tools)",
+               "your answers in Parts 1, 2, and 5"),
+    }
+
 
 if __name__ == "__main__":
+    Path(__file__).resolve().parent.parent.joinpath("slides", "session_3_4_refs.json").write_text(
+        json.dumps(slide_refs(), indent=1), encoding="utf-8")
     build(slides, SESSION, TITLE)
