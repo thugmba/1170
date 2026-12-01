@@ -132,52 +132,43 @@ discussion(2, 2, "Discussion 2: How can we fix these problems?",
            ["<i>There is no AI course</i>", "<i>Count an online AI course for credit</i>", "<i>An online course company</i>",
             "<i>Check the course quality first; Tunghai still gives the degree</i>"], [22, 26, 22, 30])
 
-def photo(name, credit, h=4.2, w=None):
-    ws = f"width:{w}in;" if w else ""
-    return (f'<div style="flex:none;"><img src="../assets/images/{name}" alt="campus photo" '
-            f'style="height:{h}in;{ws}object-fit:cover;border:1.2px solid #aeb7c1;display:block;">'
-            f'<p style="margin:.05in 0 0;font:400 15px \'Times New Roman\';color:#6b7280;">Photo: {credit}, via Wikimedia Commons</p></div>')
+def case(logos, name, text, lh=1.4):
+    """One real case: logos on the left, name and explanation on the right."""
+    left = ('<div style="display:flex;gap:.12in;flex:none;align-items:center;">' + "".join(logo(x, lh) for x in logos) + "</div>"
+            if logos else "")
+    return ('<div class="card" style="display:flex;gap:.35in;align-items:center;padding:.26in .32in;flex:1;">' + left
+            + f'<div><p style="font-size:36px;margin:0;"><b>{name}</b></p>'
+            f'<p style="font-size:31px;line-height:1.38;margin:.08in 0 0;">{text}</p></div></div>')
 
 
-def case(logos, name, text, lh=.85):
-    return ('<div class="card" style="display:flex;gap:.25in;align-items:center;padding:.14in .2in;">'
-            + '<div style="display:flex;gap:.1in;flex:none;">' + "".join(logo(x, lh) for x in logos) + "</div>"
-            + f'<div><p style="font-size:27px;margin:0;"><b>{name}</b></p><p style="font-size:25px;margin:.04in 0 0;">{text}</p></div></div>')
+def cases(*items):
+    return '<div style="display:flex;flex-direction:column;gap:.3in;">' + "".join(items) + "</div>"
 
 
 slide("3. REAL UNIVERSITIES ALREADY DO THIS / 1 OF 3", "Near us: universities in Taiwan",
-      '<div style="display:flex;gap:.35in;align-items:flex-start;">'
-      + photo("photo_ntu_palm.jpg", "Daderot, CC0", h=5.4, w=4.6)
-      + '<div style="flex:1;display:flex;flex-direction:column;gap:.18in;">'
-      + case(["ntu", "ntnu", "ntust"], "NTU System",
-             "Students take courses at the other two schools: up to 1/3 of their credits each term.", lh=1.05)
-      + case([], "Taiwan National University System",
-             "11 national universities, such as NCHU. About 10,000 courses are open to all; 2 courses are free.")
-      + case(["tunghai"], "Tunghai",
-             "Tunghai leads the Central Taiwan AI Resource Center: 15 schools share AI courses.", lh=1.6)
-      + "</div></div>",
+      cases(case(["ntu", "ntnu", "ntust"], "NTU System (National Taiwan University, NTNU, NTUST)",
+                 "Students take courses at the other two schools: up to 1/3 of their credits each term.", lh=1.25),
+            case([], "Taiwan National University System",
+                 "11 national universities in central and southern Taiwan, such as NCHU. Since 2022, their students can take "
+                 "about 10,000 courses at the other 10 schools. Each term, 2 of these courses cost <b>no extra fee</b>.")),
       f"SESSION {SESSION} / REAL CASES: TAIWAN")
 
 slide("3. REAL UNIVERSITIES ALREADY DO THIS / 2 OF 3", "Other countries: the USA and Europe",
-      two('<div style="flex:1;">' + photo("photo_fivecollege.jpg", "Jodamaster, CC BY-SA 4.0", h=3.6, w=6.6)
-          + card("Five College Consortium (USA)", '<p style="font-size:26px">Students of 5 colleges choose from about '
-                 "<b>7,000</b> courses, with no extra fee.</p>", "card\" style=\"margin-top:.15in") + "</div>",
-          '<div style="flex:1;">' + '<div style="height:3.6in;display:flex;align-items:center;justify-content:center;">'
-          + logo("eu", 3.2) + "</div><p style=\"margin:.05in 0 0;font:400 15px 'Times New Roman';color:#6b7280;\">&nbsp;</p>"
-          + card("European Universities (EU)", '<p style="font-size:26px"><b>64+</b> alliances of <b>560+</b> universities: '
-                 "students study at partner universities in other countries.</p>", "card\" style=\"margin-top:.15in") + "</div>"),
+      cases(case([], "Five College Consortium (USA)",
+                 "Students of 5 colleges, such as Amherst College and Smith College, choose from about <b>7,000</b> courses "
+                 "at all five, with no extra fee."),
+            case(["eu"], "European Universities (EU)",
+                 "<b>64+</b> alliances of <b>560+</b> universities: students study at partner universities in other countries.",
+                 lh=1.6)),
       f"SESSION {SESSION} / REAL CASES: USA AND EUROPE")
 
 slide("3. REAL UNIVERSITIES ALREADY DO THIS / 3 OF 3", "Open to a company: Outlier.org and the University of Pittsburgh",
-      '<div style="display:flex;gap:.4in;align-items:flex-start;">'
-      + photo("photo_pitt_cathedral.jpg", "Crazypaco, CC BY 2.5", h=4.7, w=3.6)
-      + '<div style="flex:1;">' + logo("pitt", 1.9)
-      + card("How it works", ul(["<b>Outlier.org</b>, a company, makes online courses.",
-                                 "The <b>University of Pittsburgh</b> gives 3 credits and an official transcript.",
-                                 "This is the closest real case to your Discussion 2 example: an online course for credit."]),
-             "card")
-      + "</div></div>"
-      + '<div class="takeaway" style="margin-top:.14in;font-size:28px;">The more a university opens, the more choice students get, '
+      cases(case(["pitt"], "How it works",
+                 "<b>Outlier.org</b>, a company, makes online courses. The <b>University of Pittsburgh</b> gives "
+                 "3 credits and an official transcript.", lh=2.0),
+            case([], "Why it matters",
+                 "This is the closest real case to the Discussion 2 example: an online course that counts for credit."))
+      + '<div class="takeaway" style="margin-top:.3in;">The more a university opens, the more choice students get, '
       "and the more it must check (Rule 3).</div>",
       f"SESSION {SESSION} / REAL CASES: OPEN TO A COMPANY")
 
