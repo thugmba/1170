@@ -59,8 +59,8 @@ NEWS = {
                "CNBC, 20 December 2022: Amazon reaches a settlement with the European Union."),
     "BAD POINT 1": ("news_facebook_guardian_2018.png", "Facebook and Cambridge Analytica, March 2018",
                     "The Guardian, 17 March 2018: the news that started the case."),
-    "BAD POINT 3": ("news_unity_verge_2023.png", "Unity's new fee, September 2023",
-                    "The Verge, 13 September 2023: developers react to Unity's new fee."),
+    "BAD POINT 3": ("news_unity_axios_2023.png", "Unity's new fee, September 2023",
+                    "Axios, 22 September 2023: after angry reactions, Unity apologizes and changes its plan."),
 }
 
 
@@ -95,8 +95,11 @@ def side(who, qs):
             f'<p style="font-size:25px;line-height:1.3;">{qs}</p></div>')
 
 
+BG = ('<img src="../assets/images/photo_tunghai_chapel_bg.jpg" alt="" '
+      'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;z-index:0;">')
+
 slide("1. THE PROBLEM", "At Tunghai, almost everything is made inside",
-      '<div style="display:flex;gap:.35in;align-items:flex-start;">'
+      BG + '<div style="position:relative;z-index:1;"><div style="display:flex;gap:.35in;align-items:flex-start;">'
       '<div style="flex:0 0 5.6in;">'
       + card("How Tunghai works today", ul([
           "Tunghai decides <b>which courses</b> open.",
@@ -110,7 +113,7 @@ slide("1. THE PROBLEM", "At Tunghai, almost everything is made inside",
       + side("New topics", "How fast do new fields, such as AI, become courses?")
       + side("Your future", "Do you learn the skills that jobs need?")
       + "</div></div>"
-      '<div class="takeaway">As a student, what problems does this closed system cause you? Think about each side.</div>',
+      '<div class="takeaway" style="background:rgba(248,245,239,.85);">As a student, what problems does this closed system cause you? Think about each side.</div></div>',
       f"SESSION {SESSION} / THE PROBLEM")
 
 discussion(1, 1, "Discussion 1: What is the problem?",

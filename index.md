@@ -34,22 +34,22 @@ This course delivers an analytical and practical examination of digital transfor
 ## Curriculum Structure: 4 Modules x 4 Sessions
 
 * **Module 1: Foundations of Platform Business & Network Dynamics**
-  * **Week 1** · Session 1.1: The Platform Model Strategy
-  * **Week 2** · Session 1.2: The Network Effect Strategy
-  * **Week 3** · Session 1.3: The Two-Sided Market Strategy
-  * **Week 4** · Session 1.4: The Winner-Takes-All Strategy
+  * **Week 1** (Sep 15) · Session 1.1: The Platform Model Strategy
+  * **Week 2** (Sep 22) · Session 1.2: The Network Effect Strategy
+  * **Week 3** (Sep 29) · Session 1.3: The Two-Sided Market Strategy
+  * **Week 4** (Oct 6) · Session 1.4: The Winner-Takes-All Strategy
 * **Module 2: Platform Economics, Big Data & Monetization**
-  * **Week 5** · Session 2.1: The Data Feedback Loop Strategy
-  * **Week 6** · Session 2.2: The Asymmetric Pricing Strategy
-  * **Week 7** · Session 2.3: The Up-Sell and Cross-Sell Strategy
-  * **Week 8** · Session 2.4: Module 2 Review: Choosing the Right Strategy
+  * **Week 5** (Oct 13) · Session 2.1: The Data Feedback Loop Strategy
+  * **Week 6** (Oct 20) · Session 2.2: The Asymmetric Pricing Strategy
+  * **Week 7** (Oct 27) · Session 2.3: The Up-Sell and Cross-Sell Strategy
+  * **Week 8** (Nov 3) · Session 2.4: Module 2 Review: Choosing the Right Strategy
 * **Module 3: Competitive Strategy & Innovation Frameworks**
-  * **Week 9** · Session 3.1: The Platform Envelopment Strategy
-  * **Week 10** · Session 3.2: The Cannibalization Strategy
-  * **Week 11** · Session 3.3: The Disruption Strategy
-  * **Week 12** · Session 3.4: The Open Ecosystem Strategy
+  * **Week 9** (Nov 10) · Session 3.1: The Platform Envelopment Strategy
+  * **Week 10** (Nov 17) · Session 3.2: The Cannibalization Strategy
+  * **Week 11** (Nov 24) · Session 3.3: The Disruption Strategy
+  * **Week 12** (Dec 1) · Session 3.4: The Open Ecosystem Strategy
 * **Module 4: Real-World Case Studies & Strategic Synthesis**
-  * **Week 13** · Session 4.1: The Flywheel Strategy (Case Study: Amazon)
-  * **Week 14** · Session 4.2: The Ecosystem Lock-In Strategy (Case Study: Apple)
-  * **Week 15** · Session 4.3: The Super-App Strategy (Case Study: Grab)
-  * **Week 16** · Session 4.4: Final Review: Choosing the Right Strategy
+  * **Week 13** (Dec 8) · Session 4.1: The Flywheel Strategy (Case Study: Amazon)
+  * **Week 14** (Dec 15) · Session 4.2: The Ecosystem Lock-In Strategy (Case Study: Apple)
+  * **Week 15** (Dec 22) · Session 4.3: The Super-App Strategy (Case Study: Grab)
+  * **Week 16** (Dec 29) · Session 4.4: Final Review: Choosing the Right Strategy
