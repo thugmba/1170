@@ -111,6 +111,18 @@ slide("WARM-UP / ALONE / 5 MIN / WORKSHEET PART 1", "The app you open every day"
       + '<div class="takeaway">Keep your answer: you will use it again in Part 4.</div>',
       f"SESSION {SESSION} / WARM-UP")
 
+slide("WARM-UP / ALONE / 3 MIN / WORKSHEET PART 1", "The last used item you bought",
+      '<p class="statement">Think of the last used (second-hand) item you bought online. '
+      "Write the app, what you bought, one <u>good point</u>, and one <u>bad point</u> of buying there.</p>"
+      + table(["APP", "WHAT I BOUGHT", "GOOD POINT", "BAD POINT"],
+              [["<i>Carousell</i>", "<i>A used desk lamp</i>",
+                "<i>Cheaper than a new one, and the seller lived near campus.</i>",
+                "<i>The seller replied late, and the lamp had a scratch that the photo did not show.</i>"]],
+              [16, 18, 30, 36], fs=27)
+      + '<p style="font-size:28px;margin-top:.2in;">Never bought a used item? Write about the <b>last new item</b> you bought online.</p>'
+      + '<div class="takeaway">Keep your good and bad points: you will use them in Discussion 1.</div>',
+      f"SESSION {SESSION} / WARM-UP 2")
+
 
 def side(who, qs):
     return (f'<div class="card" style="padding:.14in .2in;flex:1;"><h3 style="font-size:30px;margin:0 0 .06in;">{who}</h3>'
@@ -135,7 +147,7 @@ slide("THE PROBLEM", "Then what happens when almost nobody uses an app?",
 
 discussion(1, 2, "Discussion 1: Why would you not use Tunghai Swap today?",
            "Find the problems you would have <b>as a student buyer or seller</b>: finding, price, trust, and time. "
-           "You will solve these problems in Discussion 2.",
+           "Start from your bad points in the warm-up. You will solve these problems in Discussion 2.",
            "your own two problems",
            ["MY PROBLEM AS A STUDENT", "WHY IT HAPPENS BECAUSE FEW PEOPLE USE TUNGHAI SWAP"],
            ["<i>I cannot find my accounting textbook.</i>", "<i>Only 12 items, because few students sell there.</i>"],
@@ -387,7 +399,7 @@ slide("EXERCISE 2 / MEDIUM / 20 MIN / WORKSHEET PART 8", "Fix NoteHub's flywheel
                      + LI + "50% off all notes for one month.</li>"
                      + LI + "Writers get 70% of each sale and a free photo-to-notes tool.</li>"
                      + LI + "Lower note prices when costs per sale fall.</li>"
-                     + LI + "Anyone uploads any notes, with no check.</li>"
+                     + LI + "Anyone uploads any notes, with no check: &ldquo;more notes always bring more readers.&rdquo;</li>"
                      + LI + "Only investors' money, no plan for when it runs out.</li></ol>", "card", "SIX POINTS")),
       "EXERCISE 2 / SCENARIO")
 
@@ -439,8 +451,9 @@ slide("WRAP-UP / SUCCESS CHECK", "Can you do these three things?",
       '<div class="card"><div class="n">01</div><p>Draw a business\'s flywheel and check each arrow with "because ...".</p></div>'
       '<div class="card"><div class="n">02</div><p>Find the push point that turns the whole wheel.</p></div>'
       '<div class="card"><div class="n">03</div><p>Compare the good and bad points of a flywheel, and write a decision rule.</p></div></div>'
-      '<div class="takeaway">Submit: on the web worksheet, click <b>Save as PDF</b> (the name StudentID_FirstName_Flywheel.pdf '
-      "is filled in for you), and upload the PDF to iLearn by the end of class.</div>",
+      '<div class="takeaway">Submit: on the web worksheet, click <b>Save as PDF</b>. File name format: '
+      "<b>StudentID_FirstName_Flywheel.pdf</b> (for example, s12345678_Kevin_Flywheel.pdf). "
+      "Upload the PDF to iLearn by the end of class.</div>",
       f"SESSION {SESSION} / WRAP-UP")
 
 slide("REFERENCES", "Sources",

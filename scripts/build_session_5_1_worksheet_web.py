@@ -84,26 +84,54 @@ def steps(mine):
             + do("<b>Class (2 min):</b> some students present from their own worksheet."))
 
 
+# Good-habit badges: earned for quality, not speed. Checked in the browser (see the script below).
+BADGES = [
+    ("starter", "Ice Breaker", "In Part 1, fill in both tables: your everyday app and the last item you bought.", (1,)),
+    ("listener", "Good Listener", "In Parts 2, 3, and 6, fill in at least one <b>From my partner</b> row.", (2, 3, 6)),
+    ("wheel", "Wheel Builder", "In Part 4, write at least three steps of your app's loop and one arrow with <b>because ...</b>", (4,)),
+    ("decider", "Decision Maker", "In Part 5, choose A or B and write a reason for all four choices.", (5,)),
+    ("arrow", "Arrow Checker", "In Part 7, write <b>because ...</b> and choose strong or weak for all four arrows.", (7,)),
+    ("fixer", "Plan Fixer", "In Part 8, judge all six points (good or bad, and the rule), fix every bad point, "
+              "and finish the warning with no [bracket] left.", (8,)),
+    ("memo", "Memo Writer", "In Part 9, write all three memo bullets with no [bracket] left.", (9,)),
+]
+
+
+def badge_hint(no):
+    return "".join(f'<p class="bhint noprint" data-b="{bid}"><span class="bico">&#9733;</span> '
+                   f'<b>Badge: {name}</b> &middot; {cond} <span class="bstate">Not yet</span></p>'
+                   for bid, name, cond, parts in BADGES if no in parts)
+
+
 def part(no, title, minutes, body, cls=""):
     return (f'<section class="part {cls}" id="part{no}"><h2><span class="pno">Part {no}</span> {title}'
-            f' <span class="min">{minutes}</span></h2>{body}</section>')
+            f' <span class="min">{minutes}</span></h2>{badge_hint(no)}{body}</section>')
 
 
 P = []
 
 # ---------- Part 1 ----------
-P.append(part(1, "Warm-up: the app you open every day", "alone, 5 min",
+P.append(part(1, "Warm-up: the app you open every day, and the last used item you bought", "alone, 8 min",
     look(REF["1"])
     + do("Choose one app you open every day (for example Instagram, Dcard, Shopee, YouTube, Uber Eats).")
     + do("Write what became <b>better for you</b> because <b>many people</b> use it. You will use this again in Part 4.")
     + table(["", "My app", "What became better for me because many people use it"],
             [("My answer", [ta("p1_app", "App name", 1), ta("p1_better", "", 2)])],
             example=["", "Instagram", "Most of my friends and classmates are on it, so I can see their news and message them easily."],
-            widths=[16, 26, 58])))
+            widths=[16, 26, 58])
+    + do("Think of the <b>last used (second-hand) item</b> you bought online. Write the app, what you bought, "
+         "one <b>good point</b>, and one <b>bad point</b> of buying there. You will use this again in Part 2.")
+    + do("Never bought a used item? Write about the <b>last new item</b> you bought online.")
+    + table(["", "App", "What I bought", "Good point", "Bad point"],
+            [("My answer", [ta("p1_used_app", "App name", 1), ta("p1_used_item", "", 2),
+                            ta("p1_used_good", "", 2), ta("p1_used_bad", "", 2)])],
+            example=["", "Carousell", "A used desk lamp", "Cheaper than a new one, and the seller lived near campus.",
+                     "The seller replied late, and the lamp had a scratch that the photo did not show."],
+            widths=[14, 16, 18, 26, 26])))
 
 # ---------- Part 2 ----------
 P.append(part(2, "Discussion 1: Why would you not use Tunghai Swap today?", "pair, 10 min",
-    look(REF["2"])
+    look(REF["2"], "your good and bad points in Part 1")
     + do("Think as a <b>student buyer or seller</b>. Try two <b>different sides</b>.")
     + steps("problems")
     + table(["", "My problem as a student", "Why it happens because few people use Tunghai Swap"],
@@ -128,9 +156,9 @@ P.append(part(4, "Draw your app's wheel", "alone, 3 min",
     look(REF["4"], "your app from Part 1")
     + do("Write your app's loop in three or four steps. The last step should lead back to step 1.")
     + do("Choose one arrow and finish the sentence with <b>because ...</b>")
-    + table(["", "Step 1", "Step 2", "Step 3", "Step 4 (back to step 1)"],
+    + table(["", "Step 1", "Step 2", "Step 3", "Step 4 (if you need it)"],
             [("My app's loop", [ta(f"p4_s{i}", "", 2) for i in range(4)])],
-            example=["", "More students post", "More useful posts", "More students read", "More students post"],
+            example=["", "More students post", "More useful posts", "More students read", "(back to step 1)"],
             widths=[16, 21, 21, 21, 21])
     + table(["", "One arrow: more ... leads to more ...", "because ..."],
             [("My arrow", [ta("p4_arrow", "", 2), ta("p4_because", "", 2)])],
@@ -142,7 +170,7 @@ CALLS = [
     ("Rule 1", "ofo, 2017", "A: put millions more bikes on the streets quickly. B: grow slowly and check each bike first."),
     ("Rule 2", "Amazon, 2005", "A: spend more on advertising. B: a yearly membership with free two-day shipping."),
     ("Rule 3", "Costco hot dog", "A: raise the $1.50 price. B: keep $1.50 and keep prices low."),
-    ("Rule 4", "Amazon, 2022", "A: cut back the shops to stop the loss. B: keep investing, paid by AWS profit."),
+    ("Rule 4", "Amazon, 2022", "A: cut back: raise prices and slow down delivery to stop the loss. B: keep investing, paid by AWS profit."),
 ]
 P.append(part(5, "Your call: four real choices", "alone, during the four rules",
     look(REF["5"])
@@ -193,7 +221,7 @@ PLAN = [
     "2. Give every reader 50% off all notes for one month.",
     "3. Give note writers 70% of each sale and a free tool that turns phone photos into clean notes.",
     "4. When NoteHub grows and its cost for each sale falls, lower the price of notes for readers.",
-    "5. Let anyone upload any notes, with no check.",
+    "5. Let anyone upload any notes, with no check, because \"more notes always bring more readers.\"",
     "6. Use only the investors' money, with no plan for when it runs out.",
 ]
 P.append(part(8, "Exercise 2: Fix NoteHub's flywheel plan", "alone, 20 min",
@@ -202,7 +230,7 @@ P.append(part(8, "Exercise 2: Fix NoteHub's flywheel plan", "alone, 20 min",
     + table(["Plan point", "Good or bad?", "Which rule? (Rule 1 to 4)", "My fix (only if bad)"],
             [(escape(p), [radios(f"p8_{i}_gb", ["Good", "Bad"]), radios(f"p8_{i}_r", ["1", "2", "3", "4"]), ta(f"p8_{i}_fix", "", 2)])
              for i, p in enumerate(PLAN)],
-            example=["A ride app: give drivers free cars, although riders say there are already too many drivers",
+            example=["A ride app: give drivers free cars to bring more drivers, although riders say there are already too many drivers",
                      "Bad", "2", "Spend the money on bringing riders, the step that is missing."],
             widths=[34, 12, 18, 36])
     + '<div class="keep">' + do("<b>Step 2: warn the CEO.</b> Write the sentence in grey, replace every [bracket] with your own words.")
@@ -237,6 +265,22 @@ P.append(part(9, "Exercise 3: Start the Tunghai Swap wheel", "alone, 30 min with
     + do("<b>Step 3:</b> give a 2-minute presentation using your three bullets.")))
 
 BODY = "\n".join(P)
+NAV_ITEMS = [(1, "Warm-up"), (2, "Discussion 1"), (3, "Discussion 2"), (4, "My app's wheel"), (5, "Your call"),
+             (6, "Discussion 3"), (7, "Exercise 1"), (8, "Exercise 2"), (9, "Exercise 3")]
+JUMP = "".join(f'<option value="part{no}">Part {no}: {lab}</option>' for no, lab in NAV_ITEMS) + '<option value="submit">Submit: Save as PDF</option>'
+PART_BADGE = {no: bid for bid, _, _, parts in BADGES for no in parts}
+NAV = ('<nav class="sidenav noprint" aria-label="Parts"><p class="navh">PARTS</p><ol>' + "".join(
+    f'<li><a href="#part{no}" data-part="{no}"><span class="dot"></span><span class="nl"><b>Part {no}</b> {lab}</span>'
+    + (f'<span class="nb" data-b="{PART_BADGE[no]}" title="Badge">&#9733;</span>' if no in PART_BADGE else "")
+    + "</a></li>" for no, lab in NAV_ITEMS)
+    + '<li><a href="#submit" class="navsubmit"><span class="nl"><b>Submit</b> Save as PDF</span></a></li>'
+    + '</ol><p class="navk"><span class="dot"></span> not started <span class="dot half"></span> started '
+      '<span class="dot full"></span> done</p></nav>')
+BADGE_PANEL = ('<div class="badges"><h3>MY BADGES <span class="bcount" id="bcount">0 / ' + str(len(BADGES)) + '</span></h3>'
+               '<div class="blist">' + "".join(
+                   f'<div class="badge" data-b="{bid}"><span class="bico">&#9733;</span><span><b>{name}</b>'
+                   f'<small>{cond}</small></span></div>' for bid, name, cond, _ in BADGES)
+               + '</div><p class="bnote noprint">Badges are for careful work, not speed. They appear in your PDF.</p></div>')
 
 HTML = f"""<!doctype html>
 <html lang="en">
@@ -256,6 +300,31 @@ body {{ margin:0; font:15px/1.5 "Segoe UI", Arial, "Noto Sans TC", sans-serif; }
 .wm {{ position:fixed; left:50%; top:50%; width:min(70vw,420px); transform:translate(-50%,-50%);
        z-index:-1; pointer-events:none; }}
 .page {{ max-width:900px; margin:0 auto; padding:24px 16px 80px; }}
+.sidenav {{ display:none; }}
+.jump {{ font:inherit; font-size:14px; padding:6px 8px; border:1px solid #bbb; border-radius:5px; background:#fff; }}
+.part {{ scroll-margin-top:70px; }}
+@media (min-width:1180px) {{
+  .sidenav {{ display:block; position:fixed; left:0; top:64px; bottom:0; width:230px; overflow-y:auto;
+              padding:14px 12px 20px 16px; border-right:1px solid #e2e2e2; background:rgba(255,255,255,.92); z-index:4; }}
+  .page, .toolbar .wrap {{ margin-left:max(250px, calc((100vw - 900px) / 2)); }}
+  .jump, .toolbar {{ display:none; }}
+}}
+.navh {{ margin:0 0 8px; font-size:12px; letter-spacing:.08em; color:var(--muted); font-weight:700; }}
+.sidenav ol {{ list-style:none; margin:0; padding:0; }}
+.sidenav a {{ display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:5px; color:var(--ink);
+              text-decoration:none; font-size:13.5px; line-height:1.3; }}
+.sidenav a:hover {{ background:#eef3fb; }}
+.sidenav a.active {{ background:#dfe6f2; }}
+.sidenav a.active b {{ color:var(--accent); }}
+.sidenav a.navsubmit {{ margin-top:6px; border-top:1px solid #e2e2e2; border-radius:0 0 5px 5px; padding-top:10px; color:#2e7d32; }}
+#submit {{ scroll-margin-top:70px; }}
+.nl {{ flex:1; }}
+.nb {{ color:#ccc; font-size:15px; }}
+.nb.on {{ color:#d4a106; }}
+.dot {{ display:inline-block; width:11px; height:11px; border-radius:50%; border:2px solid #b5b5b5; flex:none; vertical-align:-1px; }}
+.dot.half {{ border-color:#2e7d32; background:linear-gradient(90deg,#2e7d32 50%,transparent 50%); }}
+.dot.full {{ border-color:#2e7d32; background:#2e7d32; }}
+.navk {{ margin:14px 0 0; font-size:11.5px; color:var(--muted); line-height:1.8; }}
 header h1 {{ font-size:26px; margin:0 0 2px; }}
 header .sub {{ color:var(--muted); margin:0 0 16px; }}
 .idgrid {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:14px; }}
@@ -267,11 +336,12 @@ header .sub {{ color:var(--muted); margin:0 0 16px; }}
 .box ol {{ margin:0; padding-left:20px; }}
 .toolbar {{ position:sticky; top:0; z-index:5; background:rgba(255,255,255,.96); border-bottom:1px solid #ddd;
             padding:8px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }}
+.saverow {{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid #cfe3d0; }}
+.btn.big {{ font-size:17px; padding:11px 22px; }}
 .toolbar .wrap {{ max-width:900px; margin:0 auto; width:100%; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }}
 .btn {{ font:inherit; font-weight:600; border:0; border-radius:5px; padding:8px 14px; cursor:pointer; }}
 .btn.primary {{ background:var(--accent); color:#fff; }}
 .btn.ghost {{ background:#eee; color:#333; }}
-.status {{ color:var(--muted); font-size:13px; margin-left:auto; }}
 .fname {{ font-size:14px; }}
 .fname b {{ font-family:Consolas, Menlo, monospace; color:var(--accent); }}
 .fname .eg {{ color:var(--muted); }}
@@ -299,7 +369,33 @@ textarea:focus,.idgrid input:focus {{ outline:2px solid var(--accent); outline-o
 .memo .mh {{ font-weight:600; margin:12px 0 2px; }}
 .submit {{ border-color:#2e7d32; }}
 .submit h3 {{ color:#2e7d32; }}
+.badges {{ border:1.5px solid #c9a227; border-radius:6px; padding:10px 14px; margin:14px 0; background:rgba(255,250,235,.9); }}
+.badges h3 {{ margin:0 0 8px; font-size:14px; letter-spacing:.04em; color:#8a6d00; }}
+.bcount {{ float:right; font-weight:700; }}
+.blist {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }}
+.badge {{ display:flex; gap:8px; align-items:flex-start; padding:6px 8px; border-radius:5px; border:1px dashed #ccc;
+          color:#888; background:#fafafa; }}
+.badge > span > b {{ display:block; font-size:14px; }}
+.badge small {{ display:block; font-size:12px; line-height:1.35; }}
+.badge .bico {{ font-size:20px; line-height:1; color:#ccc; }}
+.badge.on {{ border:1px solid #c9a227; background:#fff6d6; color:#3a3000; }}
+.badge.on .bico {{ color:#d4a106; }}
+.idstate {{ margin:-2px 0 10px; font-size:14px; color:#6b5600; background:#fff8e1; border-left:3px solid #c9a227;
+            padding:6px 10px; border-radius:3px; }}
+.idstate.ok {{ color:#1b5e20; background:#e8f5e9; border-left-color:#2e7d32; font-weight:700; }}
+.idstate.glow, .sidenav a.glow {{ animation:glow .9s ease-out 2; border-radius:6px; }}
+.bnote {{ margin:8px 0 0; font-size:12px; color:var(--muted); }}
+.bhint {{ margin:4px 0; font-size:13px; color:#6b5600; background:#fff8e1; border-left:3px solid #c9a227;
+          padding:4px 8px; border-radius:3px; }}
+.bhint .bico {{ color:#c9a227; }}
+.bhint .bstate {{ float:right; font-weight:700; color:#999; }}
+.bhint.on .bstate {{ color:#2e7d32; }}
+.toast {{ position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; transition:all .35s;
+          background:#3a3000; color:#fff; padding:10px 18px; border-radius:22px; font-weight:600; z-index:20;
+          box-shadow:0 4px 14px rgba(0,0,0,.25); pointer-events:none; }}
+.toast.show {{ opacity:1; transform:translate(-50%,0); }}
 @media (max-width:640px) {{
+  .blist {{ grid-template-columns:1fr; }}
   .idgrid {{ grid-template-columns:1fr; }}
   table.grid, .grid thead, .grid tbody, .grid tr, .grid td {{ display:block; width:100%; }}
   .grid colgroup, .grid thead {{ display:none; }}
@@ -324,30 +420,49 @@ textarea:focus,.idgrid input:focus {{ outline:2px solid var(--accent); outline-o
   .grid tr, .memo p, .look, .do {{ break-inside:avoid; }}
   .part h2 {{ break-after:avoid; font-size:14pt; }}
   .part.newpage {{ break-before:page; margin-top:0; }}
+  .badges {{ break-inside:avoid; }}
+  .badge:not(.on) {{ opacity:.6; }}
   .idgrid {{ grid-template-columns:repeat(2,1fr); }}
   ::placeholder {{ color:transparent; }}
   .keep {{ break-inside:avoid; }}
 }}
+
+/* badge celebration */
+.celebrate {{ position:fixed; inset:0; z-index:50; pointer-events:none; display:flex; align-items:center; justify-content:center; }}
+.celebrate canvas {{ position:absolute; inset:0; width:100%; height:100%; }}
+.medal {{ position:relative; width:230px; text-align:center; }}
+.medal .disc {{ position:relative; width:150px; height:150px; margin:0 auto; }}
+.medal svg {{ width:150px; height:150px; display:block; }}
+.medal .ring {{ transform-origin:75px 75px; animation:spin 1.6s cubic-bezier(.2,.7,.2,1) both; }}
+.medal .star {{ transform-origin:75px 75px; animation:pop .7s cubic-bezier(.3,1.6,.5,1) .15s both; }}
+.medal .lab {{ margin-top:10px; background:#3a3000; color:#fff; border-radius:20px; padding:8px 14px; font-weight:700;
+              box-shadow:0 6px 18px rgba(0,0,0,.25); animation:rise .5s ease-out .35s both; }}
+.medal .lab small {{ display:block; font-weight:400; font-size:12px; color:#f3e3a0; letter-spacing:.06em; }}
+@keyframes spin {{ from {{ transform:rotate(-200deg) scale(.3); opacity:0; }} 60% {{ opacity:1; }} to {{ transform:rotate(0) scale(1); }} }}
+@keyframes pop {{ from {{ transform:scale(0) rotate(-40deg); }} to {{ transform:scale(1) rotate(0); }} }}
+@keyframes rise {{ from {{ transform:translateY(14px); opacity:0; }} to {{ transform:none; opacity:1; }} }}
+@keyframes glow {{ 0% {{ box-shadow:0 0 0 0 rgba(212,161,6,.7); }} 100% {{ box-shadow:0 0 0 14px rgba(212,161,6,0); }} }}
+.badge.glow, .nb.glow {{ animation:glow .9s ease-out 2; border-radius:6px; }}
+@media (prefers-reduced-motion: reduce) {{ .medal .ring, .medal .star, .medal .lab {{ animation:none; }} }}
 </style>
 </head>
 <body>
 <img class="wm" src="assets/watermark_thu.png" alt="">
 <div class="toolbar noprint"><div class="wrap">
-  <button class="btn primary" id="save">Save as PDF</button>
-  <span class="fname">File name format: <b>StudentID_FirstName_{TAG}.pdf</b>
-    <span class="eg">(for example, s1234567_Kevin_{TAG}.pdf)</span>
-    <span id="yours" hidden><br>Your file name: <b id="pdfname"></b></span></span>
-  <span class="status" id="status">Your answers are saved in this browser as you type.</span>
+  <select class="jump" id="jump" aria-label="Go to part"><option value="">Go to part ...</option>{JUMP}</select>
 </div></div>
+{NAV}
 <div class="page">
 <header>
   <h1>Worksheet</h1>
   <p class="sub">Session 5.1 &middot; The Flywheel Strategy &middot; Digital Transformation &amp; Platform Business Strategy</p>
   <div class="idgrid">
-    <div><label for="sid">Student ID</label><input id="sid" data-k="sid" placeholder="s1234567" autocomplete="off"></div>
+    <div><label for="sid">Student ID</label><input id="sid" data-k="sid" placeholder="s12345678" autocomplete="off"></div>
     <div><label for="fname">First name (in English)</label><input id="fname" data-k="fname" placeholder="Kevin" autocomplete="given-name"></div>
   </div>
+  <p class="idstate noprint" id="idstate"></p>
 </header>
+{BADGE_PANEL}
 <div class="box noprint">
   <h3>HOW TO USE THIS WORKSHEET</h3>
   <ol>
@@ -358,16 +473,22 @@ textarea:focus,.idgrid input:focus {{ outline:2px solid var(--accent); outline-o
   </ol>
 </div>
 {BODY}
-<div class="box submit noprint">
+<div class="box submit noprint" id="submit">
   <h3>SUBMIT AT THE END OF CLASS</h3>
   <ol>
     <li>Check that your <b>Student ID</b> and <b>first name</b> are filled in at the top.</li>
-    <li>Click <b>Save as PDF</b>. In the print window, choose <b>Destination: Save as PDF</b>, then <b>Save</b>.</li>
+    <li>Click <b>Save as PDF</b> below. In the print window, choose <b>Destination: Save as PDF</b>, then <b>Save</b>.</li>
     <li>File name format: <b>StudentID_FirstName_{TAG}.pdf</b>, using <b>your own</b> student ID and first name
-        (for example, a student with ID s1234567 named Kevin saves <i>s1234567_Kevin_{TAG}.pdf</i>).
-        The name is usually filled in for you, and your own file name is shown next to the Save as PDF button. If it is not filled in, type it yourself.</li>
+        (for example, a student with ID s12345678 named Kevin saves <i>s12345678_Kevin_{TAG}.pdf</i>).
+        The name is usually filled in for you. If it is not, type your file name (shown below) yourself.</li>
     <li>Upload the PDF to <b>iLearn</b> by the end of class.</li>
   </ol>
+  <div class="saverow">
+    <button class="btn primary big" id="save">Save as PDF</button>
+    <span class="fname">File name format: <b>StudentID_FirstName_{TAG}.pdf</b>
+      <span class="eg">(for example, s12345678_Kevin_{TAG}.pdf)</span>
+      <span id="yours" hidden><br>Your file name: <b id="pdfname"></b></span></span>
+  </div>
 </div>
 </div>
 <script>
@@ -377,8 +498,7 @@ textarea:focus,.idgrid input:focus {{ outline:2px solid var(--accent); outline-o
   try {{ store = window.localStorage; store.getItem("x"); }} catch (e) {{ store = null; }}
   function get(k) {{ try {{ return store ? store.getItem(P + k) : null; }} catch (e) {{ return null; }} }}
   function set(k, v) {{ try {{ if (store) store.setItem(P + k, v); }} catch (e) {{}} }}
-  var status = document.getElementById("status");
-  if (!store) status.textContent = "This browser cannot keep your answers. Do not close or reload the page.";
+  if (!store) alert("This browser cannot keep your answers. Do not close or reload this page until you save the PDF.");
 
   function grow(t) {{ t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }}
   function mirror(t) {{ var pv = t.nextElementSibling; if (pv && pv.classList.contains("pv")) pv.textContent = t.value; }}
@@ -393,10 +513,224 @@ textarea:focus,.idgrid input:focus {{ outline:2px solid var(--accent); outline-o
     el.addEventListener(ev, function () {{
       set(k, el.value);
       if (el.tagName === "TEXTAREA") {{ grow(el); mirror(el); }}
-      if (store) status.textContent = "Saved in this browser.";
     }});
   }});
   window.addEventListener("resize", function () {{ document.querySelectorAll("textarea").forEach(grow); }});
+
+  // ----- good-habit badges -----
+  function v(k) {{
+    var els = document.querySelectorAll('[data-k="' + k + '"]');
+    for (var i = 0; i < els.length; i++) {{
+      var e = els[i];
+      if (e.type === "radio") {{ if (e.checked) return e.value; }}
+      else return (e.value || "").trim();
+    }}
+    return "";
+  }}
+  function rowFilled(prefix, row, cols) {{
+    for (var c = 0; c < cols; c++) if (v(prefix + "_" + row + "_" + c)) return true;
+    return false;
+  }}
+  function partner(prefix, cols) {{ return rowFilled(prefix, 2, cols) || rowFilled(prefix, 3, cols); }}
+  function all(keys) {{ for (var i = 0; i < keys.length; i++) if (!v(keys[i])) return false; return true; }}
+  var RULES = {{
+    starter: function () {{ return all(["p1_app", "p1_better", "p1_used_app", "p1_used_item", "p1_used_good", "p1_used_bad"]); }},
+    wheel: function () {{
+      var n = 0; for (var i = 0; i < 4; i++) if (v("p4_s" + i)) n++;
+      return n >= 3 && all(["p4_arrow", "p4_because"]);
+    }},
+    fixer: function () {{
+      for (var i = 0; i < 6; i++) {{
+        var gb = v("p8_" + i + "_gb");
+        if (!gb || !v("p8_" + i + "_r")) return false;
+        if (gb === "Bad" && !v("p8_" + i + "_fix")) return false;
+      }}
+      var w = v("p8_warn"); return !!w && !/[\\[\\]]/.test(w);
+    }},
+    listener: function () {{ return partner("p2", 2) && partner("p3", 4) && partner("p6", 3); }},
+    decider: function () {{ for (var i = 0; i < 4; i++) if (!v("p5_" + i) || !v("p5_" + i + "_why")) return false; return true; }},
+    arrow: function () {{ for (var i = 0; i < 4; i++) if (!v("p7_" + i) || !v("p7_" + i + "_sw")) return false; return true; }},
+    memo: function () {{
+      for (var i = 0; i < 3; i++) {{ var t = v("p9_m" + i); if (!t || /[\\[\\]]/.test(t)) return false; }}
+      return true;
+    }}
+  }};
+  var NAMES = {{ starter: "Ice Breaker", listener: "Good Listener", wheel: "Wheel Builder", decider: "Decision Maker",
+                 arrow: "Arrow Checker", fixer: "Plan Fixer", memo: "Memo Writer" }};
+  var earned = {{}}, toastEl = document.createElement("div");
+  toastEl.className = "toast noprint"; document.body.appendChild(toastEl);
+  var toastTimer = null;
+  function toast(msg) {{
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () {{ toastEl.classList.remove("show"); }}, 2600);
+  }}
+
+  // ----- badge celebration: spinning wheel medal, confetti, then it flies to its place -----
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var queue = [], busy = false;
+  function medalSVG(kind) {{
+    var teeth = "";
+    for (var i = 0; i < 12; i++) {{
+      teeth += '<rect x="70" y="4" width="10" height="16" rx="2" fill="#c9a227" transform="rotate(' + (i * 30) + ' 75 75)"/>';
+    }}
+    return '<svg viewBox="0 0 150 150" aria-hidden="true"><g class="ring">' + teeth +
+      '<circle cx="75" cy="75" r="58" fill="#f6d55c" stroke="#c9a227" stroke-width="6"/>' +
+      '<circle cx="75" cy="75" r="46" fill="none" stroke="#fff3c4" stroke-width="3" stroke-dasharray="6 6"/></g>' +
+      '<g class="star">' + (kind === "ready"
+        ? '<path d="M50 77 L68 95 L102 57" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M50 77 L68 95 L102 57" fill="none" stroke="#b8860b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+        : '<path d="M75 40 L85 64 L111 66 L91 83 L97 109 L75 95 L53 109 L59 83 L39 66 L65 64 Z" ' +
+          'fill="#fff" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/>') + '</g></svg>';
+  }}
+  function confetti(cv) {{
+    var ctx = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight;
+    var cols = ["#d4a106", "#f6d55c", "#1f4e9c", "#2e7d32", "#991b1b", "#7c3aed"], ps = [];
+    for (var i = 0; i < 140; i++) {{
+      var a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9;
+      ps.push({{ x: W / 2, y: H / 2 - 30, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, r: 3 + Math.random() * 4,
+                c: cols[i % cols.length], rot: Math.random() * 6, vr: (Math.random() - .5) * .4 }});
+    }}
+    var t0 = performance.now();
+    (function frame(t) {{
+      var k = (t - t0) / 1600; ctx.clearRect(0, 0, W, H);
+      ps.forEach(function (p) {{
+        p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save(); ctx.globalAlpha = Math.max(0, 1 - k); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); ctx.restore();
+      }});
+      if (k < 1) requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
+    }})(t0);
+  }}
+  function title(b) {{
+    if (b !== "ready") return NAMES[b];
+    var fn = (document.getElementById("fname").value || "").trim();
+    return "Ready, " + fn + "! Start Part 1";
+  }}
+  function target(b) {{
+    if (b === "ready") {{
+      var l = document.querySelector('.sidenav a[data-part="1"]');
+      return (l && l.offsetParent !== null) ? l : document.getElementById("idstate");
+    }}
+    var nb = document.querySelector('.nb[data-b="' + b + '"]');
+    if (nb && nb.offsetParent !== null) return nb;
+    return document.querySelector('.badge[data-b="' + b + '"]');
+  }}
+  function celebrate(b) {{ queue.push(b); if (!busy) next(); }}
+  function next() {{
+    var b = queue.shift(); if (!b) {{ busy = false; return; }}
+    busy = true;
+    if (reduce || !document.body.animate) {{ toast("★ " + (b === "ready" ? "" : "Badge earned: ") + title(b)); setTimeout(next, 800); return; }}
+    var ov = document.createElement("div"); ov.className = "celebrate noprint";
+    var cv = document.createElement("canvas");
+    var m = document.createElement("div"); m.className = "medal";
+    m.innerHTML = '<div class="disc">' + medalSVG(b) + '</div><div class="lab"><small>' + (b === "ready" ? "STAGE 0 CLEAR" : "BADGE EARNED") + '</small>' + title(b) + '</div>';
+    ov.appendChild(cv); ov.appendChild(m); document.body.appendChild(ov);
+    confetti(cv);
+    setTimeout(function () {{
+      var tg = target(b), mr = m.getBoundingClientRect(), tr = tg.getBoundingClientRect();
+      var dx = tr.left + tr.width / 2 - (mr.left + mr.width / 2), dy = tr.top + tr.height / 2 - (mr.top + mr.height / 2);
+      var anim = m.animate([{{ transform: "none", opacity: 1 }},
+                            {{ transform: "translate(" + dx + "px," + dy + "px) scale(.12)", opacity: .2 }}],
+                           {{ duration: 650, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" }});
+      anim.onfinish = function () {{
+        ov.remove();
+        if (b === "ready") {{
+          [document.getElementById("idstate"), document.querySelector('.sidenav a[data-part="1"]')].forEach(function (el) {{
+            if (el) {{ el.classList.remove("glow"); void el.offsetWidth; el.classList.add("glow"); }}
+          }});
+        }}
+        document.querySelectorAll('[data-b="' + b + '"]').forEach(function (el) {{
+          if (el.classList.contains("badge") || el.classList.contains("nb")) {{
+            el.classList.remove("glow"); void el.offsetWidth; el.classList.add("glow");
+          }}
+        }});
+        setTimeout(next, 250);
+      }};
+    }}, 1700);
+  }}
+  function evalBadges(first) {{
+    var n = 0;
+    Object.keys(RULES).forEach(function (b) {{
+      var on = RULES[b]();
+      if (on) n++;
+      document.querySelectorAll('[data-b="' + b + '"]').forEach(function (el) {{
+        el.classList.toggle("on", on);
+        var st = el.querySelector(".bstate"); if (st) st.textContent = on ? "Earned" : "Not yet";
+      }});
+      if (on && !earned[b] && !first) celebrate(b);
+      earned[b] = on;
+    }});
+    document.getElementById("bcount").textContent = n + " / " + Object.keys(RULES).length;
+  }}
+  document.addEventListener("input", function () {{ evalBadges(false); }});
+  document.addEventListener("change", function () {{ evalBadges(false); }});
+  evalBadges(true);
+
+  // ----- stage 0: student ID and first name -----
+  var sidEl = document.getElementById("sid"), fnEl = document.getElementById("fname"), idEl = document.getElementById("idstate");
+  var stage0Done = false;
+  // only the length of the student ID is checked: 9 characters (for example, s12345678)
+  function sidOk() {{ return (sidEl.value || "").trim().length === 9; }}
+  function idReady() {{ return sidOk() && !!(fnEl.value || "").trim(); }}
+  function idCheck(first, celebrateNow) {{
+    var ok = idReady();
+    idEl.classList.toggle("ok", ok);
+    if (ok) idEl.textContent = "✔ Stage 0 clear: you are ready. Start Part 1.";
+    else if ((sidEl.value || "").trim() && !sidOk()) idEl.textContent = "Stage 0: your Student ID should have 9 characters (for example, s12345678).";
+    else idEl.textContent = "Stage 0: fill in your Student ID and first name (in English) to start.";
+    if (first) {{ stage0Done = ok; return; }}
+    if (!ok) {{ stage0Done = false; return; }}          // cleared again: the next completion celebrates again
+    if (celebrateNow && !stage0Done) {{ stage0Done = true; celebrate("ready"); }}
+  }}
+  var idTimer = null;
+  [sidEl, fnEl].forEach(function (el) {{
+    // celebrate when the student stops typing for a moment, or leaves the box, or presses Enter
+    el.addEventListener("input", function () {{
+      idCheck(false, false);
+      clearTimeout(idTimer); idTimer = setTimeout(function () {{ idCheck(false, true); }}, 900);
+    }});
+    el.addEventListener("change", function () {{ clearTimeout(idTimer); idCheck(false, true); }});
+    el.addEventListener("keydown", function (e) {{ if (e.key === "Enter") el.blur(); }});
+  }});
+  idCheck(true, false);
+
+  // ----- side navigation: progress per part and current part -----
+  function partState(sec) {{
+    var groups = {{}}, keys = [];
+    sec.querySelectorAll("textarea[data-k], input[type=radio][data-k]").forEach(function (e) {{
+      var k = e.getAttribute("data-k"); if (!(k in groups)) {{ groups[k] = false; keys.push(k); }}
+      if (e.type === "radio" ? e.checked : (e.value || "").trim()) groups[k] = true;
+    }});
+    var done = keys.filter(function (k) {{ return groups[k]; }}).length;
+    return done === 0 ? "" : (done === keys.length ? "full" : "half");
+  }}
+  var links = document.querySelectorAll(".sidenav a[data-part]");
+  var nav = document.querySelector(".sidenav"), bar = document.querySelector(".toolbar");
+  function placeNav() {{ nav.style.top = bar.offsetHeight + "px"; }}
+  window.addEventListener("resize", placeNav); placeNav();
+  document.getElementById("jump").addEventListener("change", function () {{
+    var t = document.getElementById(this.value); if (t) t.scrollIntoView({{ behavior: "smooth" }}); this.value = "";
+  }});
+  function evalNav() {{
+    links.forEach(function (a) {{
+      var sec = document.getElementById("part" + a.getAttribute("data-part"));
+      var st = partState(sec), d = a.querySelector(".dot");
+      d.className = "dot" + (st ? " " + st : "");
+    }});
+  }}
+  document.addEventListener("input", evalNav);
+  document.addEventListener("change", evalNav);
+  evalNav();
+  if ("IntersectionObserver" in window) {{
+    var io = new IntersectionObserver(function (ents) {{
+      ents.forEach(function (en) {{
+        if (!en.isIntersecting) return;
+        var no = en.target.id.replace("part", "");
+        links.forEach(function (a) {{ a.classList.toggle("active", a.getAttribute("data-part") === no); }});
+      }});
+    }}, {{ rootMargin: "-80px 0px -60% 0px" }});
+    document.querySelectorAll("section.part").forEach(function (sec) {{ io.observe(sec); }});
+  }}
 
   var baseTitle = document.title;
   function clean(s) {{ return (s || "").trim().replace(/[^A-Za-z0-9\\-]+/g, ""); }}
@@ -416,7 +750,11 @@ textarea:focus,.idgrid input:focus {{ outline:2px solid var(--accent); outline-o
       (id ? document.getElementById("fname") : document.getElementById("sid")).focus();
       return;
     }}
-    if (!/^s\\d{{7}}$/i.test(id) && !confirm("Your Student ID usually looks like s1234567. Save anyway?")) return;
+    if (document.getElementById("sid").value.trim().length !== 9) {{
+      alert("Your Student ID should have 9 characters (for example, s12345678). Please check it.");
+      document.getElementById("sid").focus();
+      return;
+    }}
     document.querySelectorAll("textarea").forEach(mirror);
     document.title = id + "_" + fn + "_{TAG}";
     window.print();
