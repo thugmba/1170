@@ -53,3 +53,5 @@ This course delivers an analytical and practical examination of digital transfor
   * **Week 14** (Dec 15) · Session 4.2: The Ecosystem Lock-In Strategy (Case Study: Apple)
   * **Week 15** (Dec 22) · Session 4.3: The Super-App Strategy (Case Study: Grab)
   * **Week 16** (Dec 29) · Session 4.4: Final Review: Choosing the Right Strategy
+* **Module 5: Interactive Sessions (New Versions)**
+  * Session 5.1: The Flywheel Strategy (Interactive) · [Worksheet (web form)](worksheets/session_5_1_worksheet.html)
