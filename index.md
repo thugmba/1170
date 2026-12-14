@@ -55,3 +55,4 @@ This course delivers an analytical and practical examination of digital transfor
   * **Week 16** (Dec 29) · Session 4.4: Final Review: Choosing the Right Strategy
 * **Module 5: Interactive Sessions (New Versions)**
   * Session 5.1: The Flywheel Strategy (Interactive) · [Worksheet (web form)](worksheets/session_5_1_worksheet.html)
+  * Session 5.2: The Ecosystem Lock-In Strategy (Interactive) · [Worksheet (web form)](worksheets/session_5_2_worksheet.html)
