@@ -107,6 +107,11 @@ slide("PRACTICE / HOW TO USE GOOGLE", "Create an image with Google",
       '<div class="takeaway">Do not show real people\'s faces or names. Your sentence matters more than a perfect picture.</div>',
       f"SESSION {SESSION} / PRACTICE")
 
+slide("", "",
+      '<img src="../assets/session_5_2_practice_example.png" alt="Example page: a student\'s sentence about long lunch-box lines at the College of Management, with a picture of the line" '
+      'style="display:block;margin:0 auto;height:7.4in;border:2px solid #c9c2b6;border-radius:.1in;">',
+      f"SESSION {SESSION} / PRACTICE")
+
 slide("THIS SESSION IN ONE SENTENCE", "Keep customers with value, not with traps",
       '<p class="para" style="font-size:34px;">Keep customers by making <b>your own products</b> work better together, '
       "but keep them with value that makes them <i>want</i> to stay even when leaving is easy. "
