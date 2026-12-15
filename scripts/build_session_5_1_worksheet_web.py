@@ -116,14 +116,14 @@ P.append(part(1, "Warm-up: the app you open every day, and the last used item yo
     + do("Choose one app you open every day (for example Instagram, Dcard, Shopee, YouTube, Uber Eats).")
     + do("Write what became <b>better for you</b> because <b>many people</b> use it. You will use this again in Part 4.")
     + table(["", "My app", "What became better for me because many people use it"],
-            [("My answer", [ta("p1_app", "App name", 1), ta("p1_better", "", 2)])],
+            [("My answer", [ta("p1_app", "App name", 2), ta("p1_better", "", 2)])],
             example=["", "Instagram", "Most of my friends and classmates are on it, so I can see their news and message them easily."],
             widths=[16, 26, 58])
     + do("Think of the <b>last used (second-hand) item</b> you bought online. Write the app, what you bought, "
          "one <b>good point</b>, and one <b>bad point</b> of buying there. You will use this again in Part 2.")
     + do("Never bought a used item? Write about the <b>last new item</b> you bought online.")
     + table(["", "App", "What I bought", "Good point", "Bad point"],
-            [("My answer", [ta("p1_used_app", "App name", 1), ta("p1_used_item", "", 2),
+            [("My answer", [ta("p1_used_app", "App name", 2), ta("p1_used_item", "", 2),
                             ta("p1_used_good", "", 2), ta("p1_used_bad", "", 2)])],
             example=["", "Carousell", "A used desk lamp", "Cheaper than a new one, and the seller lived near campus.",
                      "The seller replied late, and the lamp had a scratch that the photo did not show."],

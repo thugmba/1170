@@ -122,7 +122,7 @@ P.append(part(1, "Warm-up: your campus day, and the service you cannot leave", "
     + do("Name the phone, app, or service you would find <b>hardest to leave</b>. Write what keeps you there, "
          "and what you would lose if you left. You will use this again in Part 4.")
     + table(["", "Service", "What keeps me there", "What I would lose if I left"],
-            [("My answer", [ta("p1_svc", "Name", 1), ta("p1_keep", "", 2), ta("p1_lose", "", 2)])],
+            [("My answer", [ta("p1_svc", "Name", 2), ta("p1_keep", "", 2), ta("p1_lose", "", 2)])],
             example=["", "iPhone", "My photos are in iCloud, and my AirPods switch to my MacBook by themselves.",
                      "The apps I paid for and my iMessage chats, which do not move to Android."],
             widths=[14, 16, 35, 35])))
@@ -130,6 +130,7 @@ P.append(part(1, "Warm-up: your campus day, and the service you cannot leave", "
 # ---------- Part 2 ----------
 P.append(part(2, "Discussion 1: Why do you not use Tunghai Pass every day?", "pair, 10 min",
     look(REF["2"], "your most annoying card or app in Part 1")
+    + do("<b>Tunghai Pass is an imagined app for this class</b> (it does not really exist). Imagine it was launched one month ago.")
     + do("Think as a <b>student user</b>. Try two <b>different sides</b>: convenience, my records, money, or freedom.")
     + steps("problems")
     + table(["", "My problem as a student", "Side (convenience, my records, money, freedom)"],
@@ -220,6 +221,7 @@ PLAN = [
 ]
 P.append(part(8, "Exercise 2: Fix GymPal's lock-in plan", "alone, 20 min",
     look(REF["8"], "Tools 1 to 3")
+    + do("GymPal is an <b>imagined company</b>.")
     + do("<b>Step 1:</b> for each plan point, choose good or bad and the rule. Write a fix <b>only if it is bad</b>.")
     + table(["Plan point", "Good or bad?", "Which rule? (Rule 1 to 4)", "My fix (only if bad)"],
             [(escape(p), [radios(f"p8_{i}_gb", ["Good", "Bad"]), radios(f"p8_{i}_r", ["1", "2", "3", "4"]), ta(f"p8_{i}_fix", "", 2)])

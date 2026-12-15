@@ -75,9 +75,10 @@ def keybox(big=False):
 
 # ---------- Cover, key idea, how we work ----------
 slide(f"MODULE 5 / INTERACTIVE SESSIONS / SESSION {SESSION}", "",
-      f'<div style="margin-top:1.1in;"><p style="margin:0;font:700 96px/1.05 \'Times New Roman\';color:#172033;">{TITLE}</p>'
-      '<p style="margin:.35in 0 0;font:400 46px/1.3 \'Times New Roman\';color:#354052;">'
-      "Why is it so hard to leave your phone, and is that good for you?</p></div>",
+      f'<p style="margin:0;font:700 64px/1.05 \'Times New Roman\';color:#172033;">{TITLE}</p>'
+      '<p style="margin:.12in 0 .2in;font:400 32px/1.3 \'Times New Roman\';color:#354052;">'
+      "Why is it so hard to leave your game console or phone, and is that good for you?</p>"
+      + fig("cover_playstation", 5.3),
       "COURSE 1170 / DIGITAL TRANSFORMATION &amp; PLATFORM STRATEGY")
 
 slide("THIS SESSION IN ONE SENTENCE", "Keep customers with value, not with traps",
@@ -91,7 +92,9 @@ slide("HOW WE WORK TODAY", "Discuss in pairs, write on the web worksheet",
       ul(["<b>Open:</b> on the course page (Session 5.2), click <b>Open the Worksheet</b>. It opens as a web page.",
           "<b>Write:</b> type in the <b>yellow boxes</b>. Your answers stay in this browser while you work.",
           "<b>Discussions:</b> talk with the classmate next to you (pairs). First write your own ideas, then add your partner's different ideas.",
-          "<b>Presenting:</b> the teacher asks some students to present from their own worksheet, so finish every part."]).replace(
+          "<b>Presenting:</b> the teacher asks some students to present from their own worksheet, so finish every part.",
+          "<b>Real or imagined?</b> <b>Tunghai Pass</b> and <b>GymPal</b> are <u>imagined</u> for this class. "
+          "Every other company, and every number about it, is <u>real</u>."]).replace(
           "<ul>", '<ul style="font-size:36px;line-height:1.5;">'),
       f"SESSION {SESSION} / CLASS RULES")
 
@@ -126,7 +129,8 @@ slide("THE PROBLEM", "Tunghai Pass: 6,000 downloads, 900 users",
       '<div style="display:flex;gap:.45in;align-items:center;">'
       '<img src="../assets/session_5_2_tunghai_pass.png" alt="Tunghai Pass" style="height:5.6in;flex:none;border-radius:.15in;">'
       '<div style="flex:1;">'
-      + card("Imagine", ul(["A new university app with four parts: <b>student ID</b> on your phone, <b>paying</b> at campus "
+      + '<p style="font:700 30px/1.3 Arial;color:#991b1b;margin:0 0 .15in;">IMAGINED APP: Tunghai Pass does not really exist.</p>'
+      + card("Imagine", ul(["One month ago, Tunghai launched a university app with four parts: <b>student ID</b> on your phone, <b>paying</b> at campus "
                             "cafeterias and shops, the <b>library</b> (borrow books, book a study seat), and <b>cafeteria "
                             "points</b> (every 10 meals give one free drink).",
                             "After one month: <b>6,000</b> students downloaded it, but only <b>900</b> open it every week.",
@@ -406,7 +410,7 @@ LI = '<li style="font-size:27px;line-height:1.25;margin-top:.07in;">'
 slide("EXERCISE 2 / MEDIUM / 20 MIN / WORKSHEET PART 8", "Fix GymPal's lock-in plan",
       task("For each of the six plan points: good or bad? Which rule? Fix every bad point in one sentence. "
            "Then warn the CEO about the most dangerous point.")
-      + two(flexcard("GymPal", ul(["Five gyms near universities, with one GymPal app.",
+      + two(flexcard("GymPal (imagined company)", ul(["Five gyms near universities, with one GymPal app.",
                                    "Many students join in <b>September</b> but stop coming by <b>December</b>.",
                                    "CEO <b>Jason Miller</b> wants members to stay."]), "card", "SCENARIO"),
             flexcard("Jason's plan", '<ol style="margin:0;padding-left:.35in;">'
