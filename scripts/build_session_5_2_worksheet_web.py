@@ -130,27 +130,27 @@ P.append(part(1, "Warm-up: your campus day, and the service you cannot leave", "
             widths=[14, 16, 35, 35])))
 
 # ---------- Part 2 ----------
-P.append(part(2, "Discussion 1: Why do you not use Tunghai Pass every day?", "pair, 10 min",
-    look(REF["2"], "your most annoying card or app in Part 1")
-    + do("<b>Tunghai Pass is an imagined app for this class</b> (it does not really exist). Imagine it was launched one month ago.")
+P.append(part(2, "Discussion 1: Why do students not use the library app?", "pair, 10 min",
+    look(REF["2"], "what you saw when you tried the app, and your most annoying card or app in Part 1")
+    + do("The library app <b>東海大學圖書館</b> is real: 1K+ downloads on Google Play, last updated in 2016. Try it before you write.")
     + do("Think as a <b>student user</b>. Write two <b>different kinds</b> of problems: convenience, my records, money, or freedom.")
     + steps("problems")
     + table(["", "My problem as a student", "Side (convenience, my records, money, freedom)"],
             disc_rows("p2", 2),
-            example=["", "Paying with Tunghai Pass is not faster than LINE Pay, and only two shops take it.", "Convenience"],
+            example=["", "I already search on the library website on my laptop, so I never needed an app.", "Convenience"],
             widths=[16, 56, 28])))
 
 # ---------- Part 3 ----------
 P.append(part(3, "Discussion 2: What would make you stay, by your own choice?", "pair, 10 min",
     look(REF["3"], "your two problems from Part 2")
-    + do("Fix each problem by <b>connecting two parts of Tunghai Pass</b> so they work together (student ID, payment, library, points). "
+    + do("Fix each problem by <b>connecting two Tunghai services in one app</b> so they work together (library, iLearn, student ID, lunch). "
          "Then answer honestly: would you stay <b>by choice</b>?")
     + steps("fixes")
-    + table(["", "My problem (from Part 2)", "My fix: which two parts work together", "What I get", "Would I stay by choice? Why?"],
+    + table(["", "My problem (from Part 2)", "My fix: which two services work together", "What I get", "Would I stay by choice? Why?"],
             disc_rows("p3", 4),
-            example=["", "I log in to the library website again and again.",
-                     "Student ID + library: one tap books a seat, opens the gate, and lends a book.",
-                     "I save 5 minutes every day.", "Yes: it is simply faster."],
+            example=["", "I find my readings in iLearn, then search the library again.",
+                     "iLearn + library: each reading list shows which books are on the shelf and reserves one in one tap.",
+                     "I save 10 minutes before every report.", "Yes: it is simply faster."],
             widths=[13, 21, 28, 17, 21])))
 
 # ---------- Part 4 ----------
@@ -181,9 +181,9 @@ P.append(part(5, "Your call (= your choice): four real choices", "alone, before 
             widths=[9, 14, 33, 11, 33])))
 
 # ---------- Part 6 ----------
-P.append(part(6, "Discussion 3: Tunghai Pass, good and bad points", "pair, 10 min",
+P.append(part(6, "Discussion 3: One Tunghai app, good and bad points", "pair, 10 min",
     look(REF["6"], "Parts 2 and 3. You will use this in Part 9.") + RULES_LINE
-    + do("What would make students stay with Tunghai Pass <b>by choice</b> (good point)? "
+    + do("What would make students stay with one Tunghai app <b>by choice</b> (good point)? "
          "What would make them feel <b>trapped or angry</b> (bad point)?")
     + do("<b>Alone (3 min):</b> write one good point and one bad point of your own in the <b>My</b> rows.")
     + do("<b>Pair (5 min):</b> explain yours and listen to your partner's. "
@@ -192,9 +192,9 @@ P.append(part(6, "Discussion 3: Tunghai Pass, good and bad points", "pair, 10 mi
     + do("For the similar company, choose one from the lecture, for example Apple, Starbucks, Microsoft, HP, or Amazon Prime.")
     + table(["", "Good or bad point", "A similar company", "The rule that makes it work (good point) or would stop it (bad point)"],
             disc_rows("p6", 3, labels=("My good point", "My bad point", "From my partner 1", "From my partner 2")),
-            example=["", "Bad point: my points disappear if I pay with LINE Pay once, so I feel trapped.",
+            example=["", "Bad point: students who do not use the app pay double late fines, so they feel trapped.",
                      "Amazon Prime: hard to leave, and the FTC stepped in.",
-                     "Rule 3: keep the points, and win students with faster paying."],
+                     "Rule 3: the same fines for everyone; win students with reminders."],
             widths=[15, 35, 24, 26])))
 
 # ---------- Part 7 ----------
@@ -248,18 +248,18 @@ MEMO = [
      "In the next three months we will [one action] and measure [one number]. We will change this decision if [result]."),
 ]
 PLANQ = [
-    "1. Two parts of Tunghai Pass that work better together, and what students get (Tool 1)",
+    "1. Two Tunghai services that work better together in one app, and what students get (Tool 1)",
     "2. One service students would use every week, and why (Tool 2)",
-    "3. The teammate's quick fix: &ldquo;Only Tunghai Pass works for the library and cafeterias, and points disappear if you pay another way.&rdquo; Value or trap? What will you do instead? (Tool 3)",
-    "4. One fair rule for campus shops or clubs (Tool 3)",
+    "3. The teammate's quick fix: &ldquo;You can renew books and pay for lunch only in the Tunghai app, and students who do not use it pay double late fines.&rdquo; Value or trap? What will you do instead? (Tool 3)",
+    "4. One fair rule for campus shops or clubs that join the app (Tool 3)",
 ]
-P.append(part(9, "Exercise 3: Make students stay by choice", "alone, 30 min with 2-minute presentations",
+P.append(part(9, "Exercise 3: Grow the library app into one app for campus life", "alone, 30 min with 2-minute presentations",
     look(REF["9"], "your answers in Parts 3 and 6")
-    + do("Turn 900 weekly users into thousands, <b>without a trap</b>. <b>Step 1:</b> fill in your plan.")
+    + do("Grow the library app (1K+ downloads) into one app students open every week, <b>without a trap</b>. <b>Step 1:</b> fill in your plan.")
     + table(["Question", "My plan"], [(q, [ta(f"p9_q{i}", "", 3)]) for i, q in enumerate(PLANQ)], widths=[34, 66])
     + do("<b>Step 2:</b> write a 3-bullet memo. Each grey sentence shows the shape: "
          "write your own sentence below it and replace every [bracket].")
-    + '<div class="memo"><p class="to">To: The Director, Tunghai Pass team</p>'
+    + '<div class="memo"><p class="to">To: The university leaders in charge of the Tunghai app</p>'
     + "".join(f'<p class="mh">{h}</p><p class="tpl">{escape(t)}</p>{ta(f"p9_m{i}", "", 3)}' for i, (h, t) in enumerate(MEMO))
     + "</div>"
     + do("<b>Step 3:</b> give a 2-minute presentation using your three bullets.")))

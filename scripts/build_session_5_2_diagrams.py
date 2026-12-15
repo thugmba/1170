@@ -1,4 +1,4 @@
-"""Session 5.2 diagrams: hub-and-spoke (Rule 1), before/after (Tunghai Pass), and value-or-trap quadrant.
+"""Session 5.2 diagrams: hub-and-spoke (Rule 1), before/after (Tunghai app), and value-or-trap quadrant.
 
 Writes, for each diagram:
   assets/diagrams/session_5_2_<name>.html  (self-contained page with inline SVG)
@@ -138,13 +138,13 @@ def hub_spoke():
                "".join(b))
 
 
-# ---------- 2. Before / after: Tunghai Pass ----------
+# ---------- 2. Before / after: Tunghai app ----------
 def before_after():
     b = []
     ys = (130, 230, 330, 430)
     # panels
     for x0, col, tint, lab in ((30, RED, RED_T, "Today: four separate tools"),
-                               (630, GREEN, GREEN_T, "Parts joined in Tunghai Pass")):
+                               (630, GREEN, GREEN_T, "An idea: one Tunghai app")):
         b.append(f'<rect x="{x0}" y="30" width="540" height="530" rx="10" fill="{WHITE}" stroke="{RULE}" stroke-width="1.5"/>')
         b.append(f'<rect x="{x0}" y="30" width="540" height="44" rx="10" fill="{tint}"/>')
         b.append(eyebrow(x0 + 22, 59, lab, fill=col, size=14))
@@ -152,30 +152,30 @@ def before_after():
     for y in ys:
         b.append(line(170, y + 35, 300, y + 35, RED, 2.5, marker="a-red"))
     b.append(node(50, 110, 120, 380, "Student", None, nsize=20))
-    tools = [("Plastic student card", "to enter the library"),
-             ("Library website", "log in again for a seat"),
-             ("LINE Pay or cash", "to pay at the cafeteria"),
-             ("Tunghai Pass", "opened by 900 of 6,000")]
+    tools = [("Library app", "1K+ downloads · 2016"),
+             ("Library website", "search on a laptop"),
+             ("iLearn", "course readings"),
+             ("Plastic student card", "to enter the library")]
     for y, (n, s) in zip(ys, tools):
         b.append(node(300, y, 250, 70, n, s, nsize=18, ssize=15))
     b.append(text(300, 535, "4 tools · log in again and again", size=19, weight=700, fill=RED))
-    # RIGHT: student -> Tunghai Pass -> four results
+    # RIGHT: student -> Tunghai app -> four results
     b.append(line(750, 295, 800, 295, GREEN, 3, marker="a-green"))
     b.append(text(775, 278, "1 tap", size=15, weight=700, fill=GREEN))
     for y in ys:
         b.append(line(960, y + 35, 1010, y + 35, GREEN, 2.5, marker="a-green"))
     b.append(node(650, 255, 100, 80, "Student", None, nsize=18))
-    b.append(node(800, 110, 160, 380, "Tunghai Pass", ["one account"], fill=GREEN_T, stroke=GREEN, sw=3,
+    b.append(node(800, 110, 160, 380, "Tunghai app", ["one account"], fill=GREEN_T, stroke=GREEN, sw=3,
                   nfill=GREEN, nsize=21, ssize=16))
-    res = [("Seat booked", "no new log-in"), ("Gate opens", "phone = student ID"),
-           ("Book lent", "same tap"), ("Points added", "at every shop")]
+    res = [("Reading list", "books on the shelf"), ("Due-date alert", "renew in one tap"),
+           ("Gate opens", "phone = student ID"), ("Lunch ordered", "before class")]
     for y, (n, s) in zip(ys, res):
         b.append(node(1010, y, 150, 70, n, s, nsize=17, ssize=14))
     b.append(text(900, 535, "1 app · 1 tap · records in one place", size=19, weight=700, fill=GREEN))
-    b.append(text(W / 2, 600, "The plastic card and LINE Pay still work. Students switch because it is faster, not because they must.",
+    b.append(text(W / 2, 600, "The website and the plastic card still work. Students switch because it is faster, not because they must.",
                   size=19, fill=INK, italic=True, family=SERIF))
-    return svg("beforeafter", 630, "Tunghai Pass: before and after joining the parts",
-               "Today a student uses four separate tools on campus; with the parts joined, one tap in Tunghai Pass books a seat, opens the gate, lends a book, and adds points.",
+    return svg("beforeafter", 630, "The Tunghai app: before and after joining the services",
+               "Today a student uses four separate campus tools; in one Tunghai app, reading lists, due-date alerts, the library gate, and lunch orders work together.",
                "".join(b))
 
 
@@ -198,11 +198,11 @@ def quadrant():
     b.append(text(1018, 120, "LOCK-IN BY VALUE", size=22, weight=700, fill=GREEN, anchor="end"))
     b.append(text(200, 572, "NO REASON TO STAY", size=20, weight=700, fill=MUTED, anchor="start"))
     b.append(text(1018, 572, "LOCK-IN BY TRAP", size=22, weight=700, fill=RED, anchor="end"))
-    # paths from Tunghai Pass today
+    # paths from the library app today
     sx, sy = 330, 470
     b.append(path(f"M{sx},{sy - 12} L{sx},258 Q{sx},250 {sx + 8},250 L{800},250", GREEN, 3.5, marker="a-green"))
     b.append(line(sx + 12, sy, 700, sy, RED, 3.5, "9 6", marker="a-red"))
-    b.append(text(sx + 14, 404, "JOIN THE PARTS", size=14, weight=700, fill=GREEN, anchor="start"))
+    b.append(text(sx + 14, 404, "JOIN THE SERVICES", size=14, weight=700, fill=GREEN, anchor="start"))
     b.append(text(470, 236, "STAY BY CHOICE", size=14, weight=700, fill=GREEN))
     b.append(text(520, 457, "FORCE IT", size=14, weight=700, fill=RED))
     # real-company dots
@@ -218,18 +218,18 @@ def quadrant():
     b.append(dot(420, 300, "Music app with", SOFT, sub="playlist export"))
     b.append(dot(930, 410, "HP ink block, 2016", RED, anchor="end"))
     b.append(dot(930, 520, "Amazon Prime: hard to cancel", RED, anchor="end"))
-    # Tunghai Pass rings
+    # library app rings
     def ring(x, y, c, lab, sub, anchor="start", dx=16, dy=-14):
         return (f'<circle cx="{x}" cy="{y}" r="12" fill="{WHITE}" stroke="{c}" stroke-width="4"/>'
                 + text(x + (dx if anchor == "start" else -dx), y + dy, lab, size=17, weight=700, fill=c, anchor=anchor)
                 + text(x + (dx if anchor == "start" else -dx), y + dy + 20, sub, size=14, fill=MUTED, anchor=anchor))
-    b.append(ring(sx, sy, INK, "Tunghai Pass today", "900 of 6,000 use it weekly", dx=16, dy=30))
-    b.append(ring(812, 250, GREEN, "Tunghai Pass, parts joined", "the goal", dx=16, dy=-16))
-    b.append(ring(712, 470, RED, "Teammate's quick fix", "only Tunghai Pass; points vanish", dx=16, dy=-22))
+    b.append(ring(sx, sy, INK, "Library app today", "1K+ downloads; updated 2016", dx=16, dy=30))
+    b.append(ring(812, 250, GREEN, "One Tunghai app", "services joined: the goal", dx=16, dy=-16))
+    b.append(ring(712, 470, RED, "Teammate's quick fix", "app only; double late fines", dx=16, dy=-22))
     b.append(legend(680, [("dot", GREEN, "Lock-in by value"), ("dot", RED, "Lock-in by trap"),
-                          ("dot", SOFT, "Easy to leave"), ("ring", INK, "Tunghai Pass")]))
+                          ("dot", SOFT, "Easy to leave"), ("ring", INK, "Tunghai app")]))
     return svg("quadrant", 700, "Value or trap: where does a company keep its customers?",
-               "Companies placed by value for the customer and how hard it is to leave; Tunghai Pass can move to lock-in by value by joining its parts, or to lock-in by trap by forcing students.",
+               "Companies placed by value for the customer and how hard it is to leave; the library app can move to lock-in by value by joining Tunghai services, or to lock-in by trap by forcing students.",
                "".join(b))
 
 
@@ -325,7 +325,7 @@ def main():
     HTML_DIR.mkdir(parents=True, exist_ok=True)
     tmp = HTML_DIR / "_render.html"
     items = [("hub_spoke", "Hub and spoke · Session 5.2", "Rule 1: your own products, better together", hub_spoke(), 710),
-             ("before_after", "Before and after · Session 5.2", "Tunghai Pass: before and after joining the parts", before_after(), 630),
+             ("before_after", "Before and after · Session 5.2", "The Tunghai app: before and after joining the services", before_after(), 630),
              ("value_trap", "Quadrant · Session 5.2", "Value or trap: where does a company keep its customers?", quadrant(), 700)]
     for slug, eb, t0, t1, col, ev in TIMELINES:
         sv, h = timeline(slug, eb, t0, t1, col, ev)

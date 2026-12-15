@@ -131,8 +131,8 @@ slide("HOW WE WORK TODAY", "Discuss in pairs, write on the web worksheet",
           "<b>Write:</b> type in the <b>yellow boxes</b>. Your answers stay in this browser while you work.",
           "<b>Discussions:</b> talk with the classmate next to you (pairs). First write your own ideas, then add your partner's different ideas.",
           "<b>Presenting:</b> the teacher asks some students to present from their own worksheet, so finish every part.",
-          "<b>Real or imagined?</b> <b>Tunghai Pass</b> and <b>GymPal</b> are <u>imagined</u> for this class. "
-          "Every other company, and every number about it, is <u>real</u>."]).replace(
+          "<b>Real or imagined?</b> The <b>Tunghai library app</b> and every company are <u>real</u>. Only <b>GymPal</b> is "
+          "<u>imagined</u>. Ideas for growing the app are <u>your</u> ideas."]).replace(
           "<ul>", '<ul style="font-size:36px;line-height:1.5;">'),
       f"SESSION {SESSION} / CLASS RULES")
 
@@ -163,57 +163,65 @@ def side(who, qs):
             f'<p style="font-size:25px;line-height:1.3;">{qs}</p></div>')
 
 
-slide("THE PROBLEM", "Tunghai Pass: 6,000 downloads, 900 users",
-      '<div style="display:flex;gap:.45in;align-items:center;">'
-      '<img src="../assets/session_5_2_tunghai_pass.png" alt="Tunghai Pass" style="height:5.6in;flex:none;border-radius:.15in;">'
-      '<div style="flex:1;">'
-      + '<p style="font:700 30px/1.3 Arial;color:#991b1b;margin:0 0 .15in;">IMAGINED APP: Tunghai Pass does not really exist.</p>'
-      + card("Imagine", ul(["One month ago, Tunghai launched a university app with four parts: <b>student ID</b> on your phone, <b>paying</b> at campus "
-                            "cafeterias and shops, the <b>library</b> (borrow books, book a study seat), and <b>cafeteria "
-                            "points</b> (every 10 meals give one free drink).",
-                            "After one month: <b>6,000</b> students downloaded it, but only <b>900</b> open it every week.",
-                            "Everyone else still carries the plastic card, pays with LINE Pay or cash, and uses the library website."]),
-             "card", "TUNGHAI PASS")
-      + "</div></div>",
+slide("THE PROBLEM", "A real Tunghai app that few students use",
+      two(flexcard("東海大學圖書館 (Tunghai University Library app)", ul([
+              "Search the library's books, and see library news.",
+              "After you log in: check your loans, reserve books, and renew them."]), "card", "WHAT IT DOES"),
+          flexcard("On Google Play (checked December 2026)", ul([
+              "<b>1K+</b> downloads",
+              "<b>3.2 stars</b> from only <b>5</b> reviews",
+              "Last update: <b>November 17, 2016</b>"]), "card bad", "THE NUMBERS"))
+      + '<div class="takeaway">Most students use the library website, the plastic card, and iLearn separately, '
+        "and wait in line for lunch. Each campus service has its own card, app, or website.</div>",
       f"SESSION {SESSION} / THE PROBLEM")
 
-slide("THE PROBLEM", "A teammate's quick fix",
-      '<div class="card bad" style="padding:.3in .4in;"><p style="font:400 38px/1.35 \'Times New Roman\';margin:0;">'
-      "&ldquo;From next term, the library and the cafeterias work <b>only</b> through Tunghai Pass, and your points "
-      "disappear if you pay any other way.&rdquo;</p></div>"
-      '<p class="statement" style="margin:.25in 0 .2in;">Usage would jump. Would you be happy? Think as a student, from four sides:</p>'
+slide("THE PROBLEM / TRY IT / 5 MIN", "Try the library app yourself",
+      ul(["On an Android phone, open <b>Google Play</b> and install <b>東海大學圖書館</b>.",
+          "Search for <b>one book</b> you need this term.",
+          "No Android phone? Use your partner's."]).replace("<ul>", '<ul style="font-size:36px;line-height:1.6;">')
+      + '<div class="takeaway">Ask yourself: would you open it again next week? Why or why not?</div>',
+      f"SESSION {SESSION} / THE PROBLEM")
+
+slide("THE PROBLEM / THE BIG IDEA", "Grow it into one app for campus life",
+      '<p class="statement">The university owns the library, iLearn, the student ID, and the cafeterias. '
+      "What if one Tunghai app joined them in one account?</p>"
+      '<div class="card bad" style="padding:.25in .4in;margin-top:.2in;"><div class="small-label" style="color:#991b1b;">A TEAMMATE\'S QUICK FIX</div>'
+      '<p style="font:400 34px/1.35 \'Times New Roman\';margin:.05in 0 0;">'
+      "&ldquo;From next term, you can renew books and pay for lunch <b>only</b> in the Tunghai app, and students who do not "
+      "use the app pay <b>double late fines</b>.&rdquo;</p></div>"
+      '<p class="statement" style="margin:.2in 0 .15in;">Usage would jump. Would you be happy? Think as a student, from four sides:</p>'
       '<div style="display:flex;gap:.16in;">'
       + side("Convenience", "Is it faster than what you use now?")
-      + side("My records", "Can you take your library history, payments, and points with you?")
-      + side("Money", "Do you save or earn anything?")
+      + side("My records", "Can you take your borrowing history and records with you?")
+      + side("Money", "Do you save money or time, or pay more?")
       + side("Freedom", "Can you still choose another way?") + "</div>",
       f"SESSION {SESSION} / THE PROBLEM")
 
-slide("THE PROBLEM / BEFORE AND AFTER", "What if the parts worked together?",
+slide("THE PROBLEM / BEFORE AND AFTER", "What if Tunghai's services worked together?",
       fig("before_after", 6.2),
       f"SESSION {SESSION} / THE PROBLEM")
 
-discussion(1, 2, "Discussion 1: Why do you not use Tunghai Pass every day?",
-           "Name the real reasons students ignore the app, from four sides: <b>convenience, my records, money, and freedom</b>. "
-           "Start from your most annoying card or app in the warm-up. You will fix these problems in Discussion 2.",
+discussion(1, 2, "Discussion 1: Why do students not use the library app?",
+           "Name the real reasons students ignore the app and juggle separate campus tools, from four sides: <b>convenience, my records, money, and freedom</b>. "
+           "Start from what you saw when you tried the app. You will fix these problems in Discussion 2.",
            "your own two problems",
            ["MY PROBLEM AS A STUDENT", "SIDE"],
-           ["<i>Paying with Tunghai Pass is no faster than LINE Pay, and only two shops take it.</i>", "<i>Convenience</i>"],
+           ["<i>I already search on the library website on my laptop, so I never needed an app.</i>", "<i>Convenience</i>"],
            [72, 28])
 
 discussion(2, 3, "Discussion 2: What would make you stay, by your own choice?",
-           "Fix each problem from Discussion 1 by <b>joining two parts of Tunghai Pass</b>, so that each part works better "
+           "Fix each problem from Discussion 1 by <b>joining two Tunghai services in one app</b> (library, iLearn, student ID, lunch), so that each works better "
            "because of the other. Then answer honestly: would you stay because it is better, or only because leaving is hard?",
            "a fix for each of your two problems",
-           ["MY PROBLEM (DISCUSSION 1)", "MY FIX: WHICH TWO PARTS WORK TOGETHER", "WHAT I GET", "STAY BY CHOICE?"],
-           ["<i>I log in to the library website again and again.</i>",
-            "<i>Student ID + library: one tap books a seat, opens the gate, and lends a book.</i>",
-            "<i>I save 5 minutes every day.</i>", "<i>Yes: it is simply faster.</i>"], [24, 36, 20, 20])
+           ["MY PROBLEM (DISCUSSION 1)", "MY FIX: WHICH TWO SERVICES WORK TOGETHER", "WHAT I GET", "STAY BY CHOICE?"],
+           ["<i>I find my readings in iLearn, then search the library again.</i>",
+            "<i>iLearn + library: each reading list shows which books are on the shelf and reserves one in one tap.</i>",
+            "<i>I save 10 minutes before every report.</i>", "<i>Yes: it is simply faster.</i>"], [24, 36, 20, 20])
 
 # ---------- Concept ----------
 slide("YOU JUST DESIGNED AN ECOSYSTEM", "Your Discussion 2 table is an ecosystem",
       table(["IN YOUR TABLE", "THE STRATEGY WORD"],
-            [["Which two parts work together", "<b>Better together</b> (Rule 1)"],
+            [["Which two services work together", "<b>Better together</b> (Rule 1)"],
              ["Would I stay by choice?", "The test of <b>value or trap</b> (Rule 3)"],
              ["The teammate's quick fix", "A <b>trap</b>: students stay because leaving is punished"]], [50, 50], fs=32)
       + '<div class="takeaway" style="margin-top:.35in;">' + KEYQ + "</div>",
@@ -230,16 +238,16 @@ slide("THE STRATEGY IN ONE PARAGRAPH", f"What is the {TITLE[4:]}?",
 
 slide("WORDS YOU NEED FIRST", "Ecosystem, lock-in, switching cost",
       term("Ecosystem (of products)", "One company's products and services that share one account, one set of data, and one design.",
-           "the student ID, payment, library, and points parts of Tunghai Pass.")
+           "the library, iLearn, the student ID, and lunch orders, joined in one Tunghai app.")
       + term("Lock-in", "Customers keep using one company because leaving would cost them something.",
-             "a student stays with Tunghai Pass because all their cafeteria points are there.")
+             "a student keeps the Tunghai app because all their reading lists and reminders are there.")
       + term("Switching cost", "What a customer loses by moving to a rival: money, time, data, or benefits.",
              "buying apps again, learning a new phone, and losing saved chats."),
       f"SESSION {SESSION} / KEY TERMS 1 OF 2")
 
 slide("WORDS YOU NEED FIRST", "Value or trap, services revenue, regulator",
       term("Lock-in by value / by trap", "By value: customers stay for a real benefit. By trap: leaving is made hard or punished.",
-           "faster library entry is value; points that disappear when you pay another way are a trap.")
+           "a reminder that renews a book in one tap is value; double late fines for not using the app are a trap.")
       + term("Services revenue", "Money earned again and again from services, on top of selling products.",
              "Microsoft 365 or Apple's iCloud storage, paid every month or every year.")
       + term("Regulator", "A government body that makes sure companies follow the law and compete fairly.",
@@ -299,7 +307,7 @@ RULES = [
      "Microsoft chose <b>B</b> in January 2013, and still sold the box for people who wanted it. "
      "By June 2025: <b>89.0 million</b> consumer subscribers who pay every year, with their files in Microsoft's cloud.",
      "A product is sold once. A service is used every week, earns money every month, and brings the customer back.",
-     "Add parts students use every week: study-seat booking, printing, laundry. Not a campus map they open once.",
+     "Add services students use every week: due-date reminders, seat booking, lunch orders. Not a news page opened once.",
      "Adding a service customers do not value, just to charge a monthly fee.",
      "A one-time sale ends at the checkout. A weekly service brings money, and the customer, back.", "tl_microsoft"),
     ("Rule 3", "Win with value, not with traps", "hp", "HP printers, 2016",
@@ -310,7 +318,7 @@ RULES = [
      "HP said sorry and offered a fix. In 2018 it agreed to pay <b>$1.5 million</b> to settle a U.S. class action.",
      "Customers should stay because your ecosystem is better, not because leaving is painful. "
      "Let them take their own data with them.",
-     "Keep the plastic card and other payments working, keep earned points, and let students download their records.",
+     "Keep the website and the plastic card working, the same fines for everyone, and let students download their records.",
      "Blocking data export or other brands, or making cancelling hard.",
      "A trap keeps customers for a while, but it loses their trust for years.", "tl_hp"),
     ("Rule 4", "Play fair with partners: regulators are watching", "spotify", "Apple and music apps, Europe",
@@ -323,7 +331,7 @@ RULES = [
      "<i>Not only music: in 2018 Netflix stopped selling plans in its iPhone app, and could not even say where to join.</i>",
      "When millions of customers live inside your ecosystem, other companies must go through you. "
      "Using that power unfairly brings fines and new laws.",
-     "The same small, clear fee for every campus shop, and no rule that stops a shop from also taking LINE Pay.",
+     "Every campus shop or club in the app pays the same small, clear fee, and may also take LINE Pay.",
      "Blocking partners from telling customers about better offers, or charging very high fees.",
      "The bigger your ecosystem, the more fairly you must treat the companies inside it.", "tl_eu_apple"),
 ]
@@ -346,7 +354,7 @@ for no, name, lg, comp, q, a, b, happened, rule, tp, mistake, lesson, tl in RULE
           f'<p class="statement" style="font-size:31px;margin-bottom:.16in;">{rule}</p>'
           + two(flexcard("What happened", f'<p style="font-size:25px">{happened}</p>', "card good", "THE REAL RESULT"),
                 '<div style="flex:1;">'
-                + card("For Tunghai Pass", f'<p style="font-size:26px">{tp}</p>', "card", "APPLY IT")
+                + card("For the Tunghai app", f'<p style="font-size:26px">{tp}</p>', "card", "APPLY IT")
                 + card("Common mistake", f'<p style="font-size:26px">{mistake}</p>', "card bad\" style=\"margin-top:.16in", "AVOID")
                 + "</div>")
           + f'<div class="takeaway"><b>Lesson:</b> {lesson}</div>',
@@ -393,14 +401,14 @@ for label, head, kind, lg, story, why in PC:
 slide("GOOD AND BAD POINTS / THE MAP", "Value or trap: the map",
       fig("value_trap", 6.3), f"SESSION {SESSION} / VALUE OR TRAP")
 
-discussion(3, 6, "Discussion 3: Tunghai Pass, good and bad points",
-           "Decide what would make students stay with Tunghai Pass <b>by choice</b>, and what would make them feel "
+discussion(3, 6, "Discussion 3: One Tunghai app, good and bad points",
+           "Decide what would make students stay with one Tunghai app <b>by choice</b>, and what would make them feel "
            "<b>trapped or angry</b>. You will use these answers in Exercise 3.",
            "one good point and one bad point of your own",
            ["GOOD OR BAD POINT", "A SIMILAR COMPANY", "THE RULE THAT HELPS OR PROTECTS"],
-           ["<i>Bad point: my points disappear if I pay with LINE Pay once, so I feel trapped.</i>",
+           ["<i>Bad point: students who do not use the app pay double late fines, so they feel trapped.</i>",
             "<i>Amazon Prime: hard to leave, and the FTC stepped in.</i>",
-            "<i>Rule 3: keep the points, and win students with faster paying.</i>"],
+            "<i>Rule 3: the same fines for everyone; win students with reminders.</i>"],
            [38, 28, 34], where="<b>My good point</b> and <b>My bad point</b> rows")
 
 # ---------- Tools ----------
@@ -408,26 +416,26 @@ TOOLS = [
     ("Tool 1", "Better-together check (Rule 1)",
      "For two of your own products or parts, finish the sentence <b>\"When I use [part A] with [part B], I get ...\"</b> "
      "If you cannot finish it, the two parts only share a logo.",
-     "\"When I use the student ID with the library, I get a seat, the gate, and a book in one tap.\" <b>Strong.</b><br>"
-     "\"When I use the campus map with the cafeteria points, I get ...\" If you cannot say what: <b>weak</b>."),
+     "\"When I use iLearn with the library, I get my reading list with the shelf status in one tap.\" <b>Strong.</b><br>"
+     "\"When I use the library news page with lunch orders, I get ...\" If you cannot say what: <b>weak</b>."),
     ("Tool 2", "Come-back check (Rule 2)",
      "Which service would customers use <b>every week</b>, and why? A service used once does not bring customers back.",
-     "Study-seat booking: students use it every week, more during exams. A campus map: opened once in the first week."),
+     "Due-date reminders: every time students borrow. Lunch orders: every day. A library news page: opened once."),
     ("Tool 3", "Leave test (Rules 3 and 4)",
      "If a customer wanted to leave tomorrow, what would they lose? For each loss: a <b>benefit</b> they would miss (value) "
      "or a <b>punishment</b> for leaving (trap)? Then: are our rules fair to partners?",
-     "A student who leaves loses one-tap library entry: <b>value</b>. A student loses all points for paying once with "
-     "LINE Pay: <b>trap</b>."),
+     "A student who leaves loses one-tap renewals and reading lists: <b>value</b>. A student pays double late fines "
+     "for not using the app: <b>trap</b>."),
     ("Tool 4", "Trade-off and decision rule (from Session 2.1)",
      "<b>Trade-off:</b> what you give up to get something you value more. <b>Decision rule:</b> a number, a time, "
      "and an action that would change your decision.",
-     "We give up forcing students (some keep the plastic card) to keep their trust. \"If fewer than 3,000 students open "
-     "Tunghai Pass every week by the end of the term, we will ask 100 students which part to fix first.\""),
+     "We give up forcing students (some keep using the website) to keep their trust. \"If fewer than 1,000 students open "
+     "the app every week by the end of the term, we will ask 100 students which part to fix first.\""),
 ]
 for i, (no, name, q, ex) in enumerate(TOOLS, 1):
     slide(f"BEFORE THE EXERCISES / {no.upper()}", f"{no}: {name}",
           two(flexcard("The question to ask", f"<p>{q}</p>", "card", "THINKING TOOL"),
-              flexcard("Example: Tunghai Pass", f"<p>{ex}</p>", "card good", "WHAT IT LOOKS LIKE")),
+              flexcard("Example: the Tunghai app", f"<p>{ex}</p>", "card good", "WHAT IT LOOKS LIKE")),
           f"SESSION {SESSION} / TOOL {i} OF 4")
 
 # ---------- Exercise 1 ----------
@@ -471,20 +479,20 @@ slide("EXERCISE 2 / STEP 2", "Warn the CEO",
       "EXERCISE 2 / TEMPLATE AND WORKED EXAMPLE")
 
 # ---------- Exercise 3 ----------
-slide("EXERCISE 3 / HARD / 30 MIN / WORKSHEET PART 9", "Make students stay by choice",
-      task("Turn 900 weekly users into thousands, <b>without a trap</b>. <b>Step 1:</b> fill in the plan. "
-           "<b>Step 2:</b> write a 3-bullet memo to the director of the Tunghai Pass team. "
+slide("EXERCISE 3 / HARD / 30 MIN / WORKSHEET PART 9", "Grow the library app into one app for campus life",
+      task("Turn an app with 1K+ downloads into one students open every week, <b>without a trap</b>. <b>Step 1:</b> fill in the plan. "
+           "<b>Step 2:</b> write a 3-bullet memo to the university leaders in charge of the app. "
            "<b>Step 3:</b> present it in 2 minutes.")
       + table(["STEP 1: QUESTION", "USE"],
-              [["1. Two parts that work better together, and what students get", "Tool 1; your worksheet Part 3"],
+              [["1. Two Tunghai services that work better together in one app, and what students get", "Tool 1; your worksheet Part 3"],
                ["2. One service students would use every week, and why", "Tool 2"],
                ["3. The teammate's quick fix: value or trap, and what you will do instead", "Tool 3; your worksheet Part 6"],
-               ["4. One fair rule for campus shops or clubs", "Tool 3"]], [66, 34], fs=28),
+               ["4. One fair rule for campus shops or clubs that join the app", "Tool 3"]], [66, 34], fs=28),
       "EXERCISE 3 / PLAN")
 
 slide("EXERCISE 3 / STEP 2", "Write a 3-bullet memo (Tool 4)",
       '<div class="small-label">TEMPLATE</div>' + tmpl(
-          "To: The Director, Tunghai Pass team\n"
+          "To: The university leaders in charge of the Tunghai app\n"
           "1. Decision and evidence: We should keep students by [two parts that work better together] because [the rule it follows] "
           "and [one problem from Discussion 1 that it solves].\n"
           "2. Biggest risk and trade-off: Students could feel trapped if [risk]. We give up [what we lose] to gain [what we win].\n"
@@ -519,6 +527,7 @@ slide("WRAP-UP / SUCCESS CHECK", "Can you do these three things?",
 
 slide("REFERENCES", "Sources",
       "".join(f'<p class="ref" style="font-size:19px;margin-bottom:.05in;">{r}</p>' for r in [
+          "Google Play. 東海大學圖書館 (Tunghai University Library app), Hyweb: 1K+ downloads, 3.2 stars (5 reviews), updated Nov 17, 2016. Checked Dec 15, 2026.",
           "Shapiro, C., &amp; Varian, H. R. (1999). Information Rules (Chapter 5, Recognizing lock-in). Harvard Business School Press.",
           "Apple Inc. Unlock your Mac with Apple Watch (macOS User Guide); Unlock your iPhone with Apple Watch when wearing a face mask (Apple Support).",
           "Apple Inc. (2024). Apple reports first quarter results (active devices); Apple reports fourth quarter results (fiscal 2024 services).",
@@ -556,13 +565,13 @@ slide("ANSWER KEY / EXERCISE 2", "GymPal: three good points, three bad",
           "Most dangerous: usually <b>2</b> (members feel trapped, and regulators may step in), though 4 or 5 can be argued well."]) + "</div>",
       "ANSWER KEY 2 OF 3")
 
-slide("ANSWER KEY / EXERCISE 3", "What a strong Tunghai Pass plan looks like",
+slide("ANSWER KEY / EXERCISE 3", "What a strong Tunghai app plan looks like",
       '<div class="card good">' + ul([
-          "Joins two parts students really use together, such as the student ID and the library (Rule 1).",
-          "Adds a service used every week, such as seat booking or printing (Rule 2).",
-          "Calls the teammate's quick fix a trap; keeps the plastic card, other payments, earned points, and record downloads (Rule 3); "
+          "Joins two services students really use together, such as iLearn and the library (Rule 1).",
+          "Adds a service used every week, such as due-date reminders, seat booking, or lunch orders (Rule 2).",
+          "Calls the teammate's quick fix a trap; keeps the website, the plastic card, the same fines for everyone, and record downloads (Rule 3); "
           "gives every campus shop the same small, clear fee (Rule 4).",
-          'Decision rule: "If fewer than 3,000 students open Tunghai Pass every week by the end of the term, '
+          'Decision rule: "If fewer than 1,000 students open the app every week by the end of the term, '
           'we will ask 100 students which part to fix first."']) + "</div>",
       "ANSWER KEY 3 OF 3")
 
