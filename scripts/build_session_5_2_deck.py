@@ -81,14 +81,22 @@ slide(f"MODULE 5 / INTERACTIVE SESSIONS / SESSION {SESSION}", "",
       + fig("cover_playstation", 5.3),
       "COURSE 1170 / DIGITAL TRANSFORMATION &amp; PLATFORM STRATEGY")
 
-slide("PRACTICE / ALONE / 5 MIN", "Draw your campus problem with Google",
-      '<p class="statement">Turn your most annoying campus moment into a picture.</p>'
-      + card("WHAT TO DO", '<ol style="margin:0;padding-left:.35in;font-size:30px;line-height:1.45;">'
-             "<li><b>Write</b> one inconvenience you felt when you used a product or service at school "
-             "(for example, a card or app that annoys you).</li>"
-             "<li><b>Create</b> an image of it with Google (next slide).</li>"
-             "<li><b>Download</b> the image.</li>"
-             "<li><b>Put</b> it in the class slides: your image, your name, and your sentence.</li></ol>"),
+slide("PRACTICE / ALONE / 5 MIN", "Visualize your campus problem with AI",
+      two(flexcard("Steps", '<ol style="margin:0;padding-left:.35in;font-size:25px;line-height:1.4;">'
+                   "<li><b>Write</b> one problem you had with a product or service at school.</li>"
+                   "<li><b>Create</b> an image of it with AI (next slide).</li>"
+                   "<li><b>Download</b> the image.</li>"
+                   "<li><b>Put</b> it in the class slides: your name, your sentence, and your image.</li></ol>",
+                   "card", "WHAT TO DO"),
+          flexcard("Must have: 4 parts in one sentence",
+                   '<table style="width:100%;border-collapse:collapse;font-size:24px;line-height:1.3;">'
+                   '<tr><td style="padding:.05in .1in;width:1.7in;"><b style="color:#991b1b;">1. Where</b></td><td>the place</td></tr>'
+                   '<tr><td style="padding:.05in .1in;"><b style="color:#991b1b;">2. When</b></td><td>the time</td></tr>'
+                   '<tr><td style="padding:.05in .1in;"><b style="color:#991b1b;">3. What</b></td><td>the product or service you used</td></tr>'
+                   '<tr><td style="padding:.05in .1in;"><b style="color:#991b1b;">4. Problem</b></td><td>what was annoying</td></tr></table>'
+                   '<p style="font-size:23px;line-height:1.4;margin:.15in 0 0;"><i>Example: At the College of Management (<b>where</b>), '
+                   "at lunchtime (<b>when</b>), buying a lunch box (<b>what</b>) means a long line (<b>problem</b>).</i></p>",
+                   "card good", "HOW TO WRITE IT")),
       f"SESSION {SESSION} / PRACTICE")
 
 slide("PRACTICE / HOW TO USE GOOGLE", "Create an image with Google",
@@ -103,8 +111,7 @@ slide("PRACTICE / HOW TO USE GOOGLE", "Create an image with Google",
           "Not happy? Type a change, for example \"make the room brighter\".",
           "Download the image, then put it in the class slides."]).replace(
           "<ul>", '<ul style="font-size:27px;line-height:1.4;">')
-      + "</div></div>"
-      '<div class="takeaway">Do not show real people\'s faces or names. Your sentence matters more than a perfect picture.</div>',
+      + "</div></div>",
       f"SESSION {SESSION} / PRACTICE")
 
 slide("", "",
