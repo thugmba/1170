@@ -107,6 +107,8 @@ def part(no, title, minutes, body, cls=""):
             f' <span class="min">{minutes}</span></h2>{badge_hint(no)}{body}</section>')
 
 
+RULES_LINE = ('<p class="look"><b>The four rules:</b> Rule 1 better together &middot; Rule 2 a monthly habit &middot; '
+              'Rule 3 value, not traps &middot; Rule 4 fair to partners</p>')
 P = []
 
 # ---------- Part 1 ----------
@@ -131,17 +133,17 @@ P.append(part(1, "Warm-up: your campus day, and the service you cannot leave", "
 P.append(part(2, "Discussion 1: Why do you not use Tunghai Pass every day?", "pair, 10 min",
     look(REF["2"], "your most annoying card or app in Part 1")
     + do("<b>Tunghai Pass is an imagined app for this class</b> (it does not really exist). Imagine it was launched one month ago.")
-    + do("Think as a <b>student user</b>. Try two <b>different sides</b>: convenience, my records, money, or freedom.")
+    + do("Think as a <b>student user</b>. Write two <b>different kinds</b> of problems: convenience, my records, money, or freedom.")
     + steps("problems")
     + table(["", "My problem as a student", "Side (convenience, my records, money, freedom)"],
             disc_rows("p2", 2),
-            example=["", "Paying with Tunghai Pass is no faster than LINE Pay, and only two shops take it.", "Convenience"],
+            example=["", "Paying with Tunghai Pass is not faster than LINE Pay, and only two shops take it.", "Convenience"],
             widths=[16, 56, 28])))
 
 # ---------- Part 3 ----------
 P.append(part(3, "Discussion 2: What would make you stay, by your own choice?", "pair, 10 min",
     look(REF["3"], "your two problems from Part 2")
-    + do("Fix each problem by <b>joining two parts of Tunghai Pass</b> (student ID, payment, library, points). "
+    + do("Fix each problem by <b>connecting two parts of Tunghai Pass</b> so they work together (student ID, payment, library, points). "
          "Then answer honestly: would you stay <b>by choice</b>?")
     + steps("fixes")
     + table(["", "My problem (from Part 2)", "My fix: which two parts work together", "What I get", "Would I stay by choice? Why?"],
@@ -158,17 +160,18 @@ P.append(part(4, "Map your own lock-in", "alone, 3 min",
          "(a benefit you enjoy) or <b>trap</b> (a punishment for leaving).")
     + table(["", "What I would lose if I left", "Value or trap?"],
             [(f"Loss {i + 1}", [ta(f"p4_l{i}", "", 2), radios(f"p4_l{i}_vt", ["Value", "Trap"])]) for i in range(3)],
-            example=["", "My photos appear on my MacBook by themselves.", "Value"],
+            example=["", "My photos appear on my MacBook by themselves. / The apps I paid for cannot move to Android.",
+                     "Value / Trap"],
             widths=[14, 64, 22])))
 
 # ---------- Part 5 ----------
 CALLS = [
-    ("Rule 1", "Apple Watch, 2015", "A: make it work with Android phones too. B: make it work only with an iPhone, very closely together."),
+    ("Rule 1", "Apple Watch, 2015", "A: make it work with Android phones too. B: make it work only with an iPhone, and make the two work closely together."),
     ("Rule 2", "Microsoft Office, 2013", "A: keep selling Office once, in a box. B: a yearly plan ($99.99) with online storage, on up to five computers."),
     ("Rule 3", "HP printers, 2016", "A: an update that makes other companies' cartridges stop working. B: keep accepting them; win with better ink."),
-    ("Rule 4", "Apple and music apps", "A: keep the rule: apps may not tell iPhone users the website is cheaper. B: drop the rule."),
+    ("Rule 4", "Apple and music apps", "Apple takes up to 30% of what users pay inside an app, so music apps are cheaper on their websites. A: Apple keeps its rule: the app may not tell users this. B: drop the rule."),
 ]
-P.append(part(5, "Your call: four real choices", "alone, during the four rules",
+P.append(part(5, "Your call (= your choice): four real choices", "alone, before each rule is shown",
     look(REF["5"])
     + do("Before the answer is shown, choose <b>A</b> or <b>B</b>, raise your hand, and write one reason.")
     + do("Any choice is fine. A good reason uses the rule.")
@@ -179,14 +182,15 @@ P.append(part(5, "Your call: four real choices", "alone, during the four rules",
 
 # ---------- Part 6 ----------
 P.append(part(6, "Discussion 3: Tunghai Pass, good and bad points", "pair, 10 min",
-    look(REF["6"], "Parts 2 and 3. You will use this in Part 9.")
+    look(REF["6"], "Parts 2 and 3. You will use this in Part 9.") + RULES_LINE
     + do("What would make students stay with Tunghai Pass <b>by choice</b> (good point)? "
          "What would make them feel <b>trapped or angry</b> (bad point)?")
     + do("<b>Alone (3 min):</b> write one good point and one bad point of your own in the <b>My</b> rows.")
     + do("<b>Pair (5 min):</b> explain yours and listen to your partner's. "
          "Write your partner's <b>different</b> points in the <b>From my partner</b> rows.")
     + do("<b>Class (2 min):</b> some students present from their own worksheet.")
-    + table(["", "Good or bad point", "A similar company", "The rule that helps or protects"],
+    + do("For the similar company, choose one from the lecture, for example Apple, Starbucks, Microsoft, HP, or Amazon Prime.")
+    + table(["", "Good or bad point", "A similar company", "The rule that makes it work (good point) or would stop it (bad point)"],
             disc_rows("p6", 3, labels=("My good point", "My bad point", "From my partner 1", "From my partner 2")),
             example=["", "Bad point: my points disappear if I pay with LINE Pay once, so I feel trapped.",
                      "Amazon Prime: hard to leave, and the FTC stepped in.",
@@ -207,7 +211,7 @@ P.append(part(7, "Exercise 1: Value or trap?", "alone, 10 min",
     + table(["Move", "Why do customers stay?", "Value or trap?"],
             [(escape(a), [ta(f"p7_{i}", "", 2), radios(f"p7_{i}_sw", ["Value", "Trap"])]) for i, a in enumerate(MOVES)],
             example=["A music app lets users export their playlists to other apps",
-                     "Leaving is easy, so the users who stay do so for the app itself", "Value"],
+                     "Leaving is easy, so users stay only because they like the app", "Value"],
             widths=[38, 42, 20])))
 
 # ---------- Part 8 ----------
@@ -221,7 +225,7 @@ PLAN = [
 ]
 P.append(part(8, "Exercise 2: Fix GymPal's lock-in plan", "alone, 20 min",
     look(REF["8"], "Tools 1 to 3")
-    + do("GymPal is an <b>imagined company</b>.")
+    + do("GymPal is an <b>imagined company</b>.") + RULES_LINE
     + do("<b>Step 1:</b> for each plan point, choose good or bad and the rule. Write a fix <b>only if it is bad</b>.")
     + table(["Plan point", "Good or bad?", "Which rule? (Rule 1 to 4)", "My fix (only if bad)"],
             [(escape(p), [radios(f"p8_{i}_gb", ["Good", "Bad"]), radios(f"p8_{i}_r", ["1", "2", "3", "4"]), ta(f"p8_{i}_fix", "", 2)])
@@ -229,7 +233,7 @@ P.append(part(8, "Exercise 2: Fix GymPal's lock-in plan", "alone, 20 min",
             example=["A music app: playlists cannot be moved to other apps",
                      "Bad", "3", "Let users export playlists, and keep them with better song suggestions."],
             widths=[34, 12, 18, 36])
-    + '<div class="keep">' + do("<b>Step 2: warn the CEO.</b> Write the sentence in grey, replace every [bracket] with your own words.")
+    + '<div class="keep">' + do("<b>Step 2: warn the CEO.</b> Use the grey sentence as a model. Write your own sentence and replace every [bracket].")
     + '<p class="tpl">The most dangerous point is [number], because [what could happen to members or partners]. '
       'It breaks [rule], so we should [your fix].</p>'
     + ta("p8_warn", "The most dangerous point is ...", 4) + "</div>"))
@@ -237,7 +241,7 @@ P.append(part(8, "Exercise 2: Fix GymPal's lock-in plan", "alone, 20 min",
 # ---------- Part 9 ----------
 MEMO = [
     ("1. Decision and evidence",
-     "We should keep students by [your better-together idea] because [the rule it follows] and [one problem from Discussion 1 that it solves]."),
+     "We should keep students by [two parts that work better together] because [the rule it follows] and [one problem from Discussion 1 that it solves]."),
     ("2. Biggest risk and trade-off",
      "Students could feel trapped if [risk]. We give up [what we lose] to gain [what we win]."),
     ("3. Next step and decision rule",
@@ -246,7 +250,7 @@ MEMO = [
 PLANQ = [
     "1. Two parts of Tunghai Pass that work better together, and what students get (Tool 1)",
     "2. One service students would use every week, and why (Tool 2)",
-    "3. The teammate's quick fix: value or trap, and what you will do instead (Tool 3)",
+    "3. The teammate's quick fix: &ldquo;Only Tunghai Pass works for the library and cafeterias, and points disappear if you pay another way.&rdquo; Value or trap? What will you do instead? (Tool 3)",
     "4. One fair rule for campus shops or clubs (Tool 3)",
 ]
 P.append(part(9, "Exercise 3: Make students stay by choice", "alone, 30 min with 2-minute presentations",

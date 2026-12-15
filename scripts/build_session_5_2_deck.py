@@ -81,6 +81,32 @@ slide(f"MODULE 5 / INTERACTIVE SESSIONS / SESSION {SESSION}", "",
       + fig("cover_playstation", 5.3),
       "COURSE 1170 / DIGITAL TRANSFORMATION &amp; PLATFORM STRATEGY")
 
+slide("PRACTICE / ALONE / 5 MIN", "Draw your campus problem with Google",
+      '<p class="statement">Turn your most annoying campus moment into a picture.</p>'
+      + card("WHAT TO DO", '<ol style="margin:0;padding-left:.35in;font-size:30px;line-height:1.45;">'
+             "<li><b>Write</b> one inconvenience you felt when you used a product or service at school "
+             "(for example, a card or app that annoys you).</li>"
+             "<li><b>Create</b> an image of it with Google (next slide).</li>"
+             "<li><b>Download</b> the image.</li>"
+             "<li><b>Put</b> it in the class slides: your image, your name, and your sentence.</li></ol>"),
+      f"SESSION {SESSION} / PRACTICE")
+
+slide("PRACTICE / HOW TO USE GOOGLE", "Create an image with Google",
+      '<div style="display:flex;gap:.45in;align-items:center;">'
+      '<img src="../assets/session_5_2_google_create_images.png" alt="Google: click + and choose Create images" '
+      'style="width:7.6in;flex:none;border:2px solid #c9c2b6;border-radius:.1in;">'
+      '<div style="flex:1;">' + ul([
+          "Open <b>google.com</b> in Chrome and sign in with your Google account.",
+          "Click <b>+</b> at the left of the search box.",
+          "Under <b>Tools</b>, choose <b>Create images</b> (red box).",
+          "Describe your picture and press <b>Enter</b>.",
+          "Not happy? Type a change, for example \"make the room brighter\".",
+          "Download the image, then put it in the class slides."]).replace(
+          "<ul>", '<ul style="font-size:27px;line-height:1.4;">')
+      + "</div></div>"
+      '<div class="takeaway">Do not show real people\'s faces or names. Your sentence matters more than a perfect picture.</div>',
+      f"SESSION {SESSION} / PRACTICE")
+
 slide("THIS SESSION IN ONE SENTENCE", "Keep customers with value, not with traps",
       '<p class="para" style="font-size:34px;">Keep customers by making <b>your own products</b> work better together, '
       "but keep them with value that makes them <i>want</i> to stay even when leaving is easy. "
@@ -447,7 +473,7 @@ slide("EXERCISE 3 / HARD / 30 MIN / WORKSHEET PART 9", "Make students stay by ch
 slide("EXERCISE 3 / STEP 2", "Write a 3-bullet memo (Tool 4)",
       '<div class="small-label">TEMPLATE</div>' + tmpl(
           "To: The Director, Tunghai Pass team\n"
-          "1. Decision and evidence: We should keep students by [your better-together idea] because [the rule it follows] "
+          "1. Decision and evidence: We should keep students by [two parts that work better together] because [the rule it follows] "
           "and [one problem from Discussion 1 that it solves].\n"
           "2. Biggest risk and trade-off: Students could feel trapped if [risk]. We give up [what we lose] to gain [what we win].\n"
           "3. Next step and decision rule: In the next three months we will [one action] and measure [one number]. "
